@@ -1,5 +1,67 @@
 {
-  "maj": "2026-12-01T15:12:53.985Z",
+  "maj": "2026-12-01T16:15:13.680Z",
+  "types": [
+    {
+      "id": "celebration",
+      "nom": "Célébration",
+      "debut": "10:00",
+      "fin": "12:00",
+      "image": "images/venir/Illustration_1.jpg",
+      "titreObligatoire": false
+    },
+    {
+      "id": "louange",
+      "nom": "Soirée louange",
+      "debut": "19:30",
+      "fin": "21:30",
+      "image": "images/venir/Illustration_2.jpg",
+      "titreObligatoire": false
+    },
+    {
+      "id": "priere",
+      "nom": "Soirée prière",
+      "debut": "20:30",
+      "fin": "21:30",
+      "image": "images/venir/Illustration_3.jpg",
+      "titreObligatoire": false
+    },
+    {
+      "id": "bible",
+      "nom": "Lecture de la Bible",
+      "debut": "20:30",
+      "fin": "21:30",
+      "image": "images/venir/Illustration_3.jpg",
+      "titreObligatoire": false
+    },
+    {
+      "id": "maison",
+      "nom": "Groupe de maison",
+      "debut": "20:30",
+      "fin": "21:30",
+      "image": "images/venir/Illustration_3.jpg",
+      "titreObligatoire": false
+    },
+    {
+      "id": "special",
+      "nom": "Événement spécial",
+      "debut": "",
+      "fin": "",
+      "image": "images/venir/Illustration_3.jpg",
+      "titreObligatoire": true
+    }
+  ],
+  "lieux": [
+    {
+      "id": "is-sur-tille",
+      "nom": "Is-sur-Tille",
+      "adresse": ""
+    },
+    {
+      "id": "gemeaux",
+      "nom": "Gemeaux",
+      "adresse": ""
+    }
+  ],
   "evenements": [
     {
       "id": "emx4u6ajl0",
@@ -8,7 +70,7 @@
       "titre": "",
       "debut": "19:30",
       "fin": "21:30",
-      "lieu": "Is-sur-Tille",
+      "lieu": "is-sur-tille",
       "note": "Repas partagé - Apportez un plat",
       "image": null
     }
