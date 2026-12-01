@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-01T20:51:41.862Z",
+  "maj": "2026-12-01T20:52:39.164Z",
   "types": [
     {
       "id": "celebration",
@@ -138,7 +138,7 @@
       "debut": "19:30",
       "fin": "21:30",
       "lieu": "is-sur-tille",
-      "note": "Repas partagé - Apportez un plat",
+      "note": "",
       "image": "images/venir/Agenda_1.jpg",
       "styleDate": null
     },
