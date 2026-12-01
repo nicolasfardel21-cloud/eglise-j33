@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-01T20:47:26.457Z",
+  "maj": "2026-12-01T20:47:40.016Z",
   "types": [
     {
       "id": "celebration",
@@ -152,9 +152,7 @@
       "lieu": "is-sur-tille",
       "note": "",
       "image": "images/venir/Agenda_2.jpg",
-      "styleDate": {
-        "couleur": "#14213F"
-      }
+      "styleDate": null
     },
     {
       "id": "emx52vb22394",
