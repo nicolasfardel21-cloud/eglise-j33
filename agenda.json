@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-01T20:56:29.278Z",
+  "maj": "2026-12-01T20:57:11.137Z",
   "types": [
     {
       "id": "celebration",
@@ -19,7 +19,7 @@
       "nom": "Soirée louange",
       "debut": "19:30",
       "fin": "21:30",
-      "image": "images/venir/Illustration_1.jpg",
+      "image": "images/venir/Agenda_4.jpg",
       "titreObligatoire": false,
       "styleDate": {
         "fond": "rectangle",
