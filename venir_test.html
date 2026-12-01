@@ -509,12 +509,16 @@ section{padding:110px 28px;max-width:1500px;margin:0 auto}
   background:radial-gradient(circle at 30% 20%, var(--bleu-pale), transparent 65%),radial-gradient(circle at 75% 80%, rgba(var(--or-rgb),.18), transparent 55%),#EDEAE2}
 .ag-visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .ag-carte:hover .ag-visuel img{transform:scale(1.05)}
-/* voile discret sous la date : la fusion difference donne alors une date claire, lisible sur toute photo */
-.ag-visuel::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+/* date sur la photo : fond et couleur réglés dans agenda-admin.html (par type, ou pour une date)
+   f-difference = fusion charte J33 (avec voile discret pour la lisibilité) ; f-fonce / f-dore / f-blanc = rectangle
+   plein dans l'angle ; f-aucun = texte seul. t-blanc / t-fonce / t-dore = couleur du texte (sauf difference). */
+.ag-visuel.voile::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(ellipse 85% 60% at 0% 0%, rgba(12,17,28,.72), rgba(12,17,28,.35) 45%, transparent 75%)}
-/* la date passe au-dessus de la photo : fusion difference (charte J33) */
-.ag-date{position:absolute;left:16px;top:14px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;
-  font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;color:#fff;mix-blend-mode:difference;line-height:.9}
+.ag-date{position:absolute;left:0;top:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding:14px 16px 12px;
+  font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;color:#fff;line-height:.9}
+.ag-date.f-fonce{background:#0C111C} .ag-date.f-dore{background:var(--or)} .ag-date.f-blanc{background:#fff}
+.ag-date.t-blanc{color:#fff} .ag-date.t-fonce{color:var(--encre)} .ag-date.t-dore{color:var(--or)}
+.ag-date.f-difference{color:#fff;mix-blend-mode:difference}
 .ag-jour,.ag-mois{font-size:calc((1.15rem) * var(--zc));letter-spacing:.08em}
 .ag-num{font-size:calc((clamp(3.4rem,5.4vw,4.6rem)) * var(--zc));letter-spacing:.01em;margin:4px 0 2px}
 /* étiquette dorée : premier plan, sans fusion */
@@ -526,6 +530,9 @@ section{padding:110px 28px;max-width:1500px;margin:0 auto}
 .ag-infos{margin-top:8px;font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--encre)}
 .ag-infos .sep{color:var(--or);padding:0 4px}
 .ag-infos .ag-lieu{display:block;font-weight:300;color:var(--gris);margin-top:2px}
+.ag-adresse{display:block;margin-top:3px;font-size:.82rem;font-weight:300;text-transform:none;letter-spacing:0;color:var(--gris);
+  text-decoration:underline;text-decoration-color:rgba(var(--or-rgb),.6);text-underline-offset:3px;transition:color .25s}
+.ag-adresse:hover{color:var(--or)}
 .ag-note{margin-top:8px;font-size:.88rem;color:var(--gris);line-height:1.5}
 .ag-bas{display:flex;align-items:center;gap:22px;margin-top:26px}
 .ag-progres{flex:1;height:2px;background:var(--ligne-l);position:relative;overflow:hidden}
@@ -1368,10 +1375,9 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
 })();
 
 /* ---------- agenda : les prochaines dates, lues dans agenda.json ----------
-   Le fichier est mis à jour depuis agenda-admin.html (commit GitHub). Les dates passées
-   disparaissent d'elles-mêmes : on ne garde que celles d'aujourd'hui et après.
-   Chaque type a son image ; un événement spécial peut porter la sienne. Tant que
-   l'image du type n'est pas déposée, on reprend une des photos de la page. */
+   Le fichier est mis à jour depuis agenda-admin.html (commit GitHub) : types, lieux et dates.
+   Les dates passées disparaissent d'elles-mêmes : on ne garde que celles d'aujourd'hui et après.
+   Image d'une date = la sienne si elle en a une, sinon celle de son type. */
 (function(){
   const zone  = document.getElementById('agendaZone');
   const piste = document.getElementById('agPiste');
@@ -1380,11 +1386,14 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   const suiv = document.getElementById('agSuiv');
   const barre = document.getElementById('agProgres');
   const LIMITE = 6;
-  const TYPES = {
-    celebration:{ nom:'Célébration',        img:'images/venir/Illustration_4.jpg', repli:'images/venir/Illustration_1.jpg' },
-    louange:    { nom:'Soirée louange',     img:'images/venir/Illustration_5.jpg', repli:'images/venir/Illustration_2.jpg' },
-    special:    { nom:'Événement spécial',  img:'images/venir/Illustration_6.jpg', repli:'images/venir/Illustration_3.jpg' }
-  };
+  const STYLE_DEFAUT = { fond:'fonce', texte:'blanc' };
+  const FONDS = ['difference','fonce','dore','blanc','aucun'], TEXTES = ['blanc','fonce','dore'];
+  function styleDate(ev, t){
+    const s = Object.assign({}, STYLE_DEFAUT, (t && t.styleDate) || {}, ev.styleDate || {});
+    if(!FONDS.includes(s.fond)) s.fond = STYLE_DEFAUT.fond;
+    if(!TEXTES.includes(s.texte)) s.texte = STYLE_DEFAUT.texte;
+    return s;
+  }
   const JOURS = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
   const JOURS_LONGS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
   const MOIS = ['Jan','Fév','Mars','Avr','Mai','Juin','Juil','Août','Sept','Oct','Nov','Déc'];
@@ -1401,31 +1410,35 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     piste.innerHTML = '<p class="ag-vide">Les prochaines dates arrivent très bientôt. En attendant, suivez-nous sur <a href="https://www.instagram.com/eglise_j33/" target="_blank" rel="noopener">Instagram</a> ou <a href="#venue">écrivez-nous</a>.</p>';
   }
 
-  function carte(ev){
-    const t = TYPES[ev.type] || TYPES.special;
+  function carte(ev, types, lieux){
+    const t = types[ev.type] || { nom:'Rendez-vous', image:'' };
+    const l = lieux[ev.lieu] || null;
     const d = new Date(ev.date + 'T12:00:00');
     const titre = (ev.titre || '').trim() || t.nom;
     const h1 = heure(ev.debut), h2 = heure(ev.fin);
     const horaire = h1 ? (h2 ? h1 + ' <span class="sep">//</span> ' + h2 : h1) : '';
     const quand = ev.date === aujourdhui ? 'Aujourd\'hui' : ev.date === demain ? 'Demain' : '';
-    const src = ev.image || t.img;
-    const replis = (ev.image ? [t.img, t.repli] : [t.repli]).join('|');
+    const img = ev.image || t.image || '';
+    const repli = ev.image && t.image && t.image !== ev.image ? t.image : '';
+    const st = styleDate(ev, t);
     const libelle = JOURS_LONGS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS_LONGS[d.getMonth()] + ' — ' + titre;
+    const adresse = l && l.adresse ? '<a class="ag-adresse" href="https://www.google.com/maps/search/?api=1&amp;query=' +
+      encodeURIComponent(l.adresse) + '" target="_blank" rel="noopener">' + esc(l.adresse) + '</a>' : '';
     return '<article class="ag-carte" role="listitem" aria-label="' + esc(libelle) + '">' +
-      '<div class="ag-visuel">' +
-        '<img src="' + esc(src) + '" data-replis="' + esc(replis) + '" alt="" loading="lazy" decoding="async">' +
-        '<div class="ag-date" aria-hidden="true"><span class="ag-jour">' + JOURS[d.getDay()] + '</span>' +
+      '<div class="ag-visuel' + (st.fond === 'difference' ? ' voile' : '') + '">' +
+        (img ? '<img src="' + esc(img) + '" data-replis="' + esc(repli) + '" alt="" loading="lazy" decoding="async">' : '') +
+        '<div class="ag-date f-' + st.fond + ' t-' + st.texte + '" aria-hidden="true"><span class="ag-jour">' + JOURS[d.getDay()] + '</span>' +
           '<span class="ag-num">' + d.getDate() + '</span><span class="ag-mois">' + MOIS[d.getMonth()] + '</span></div>' +
         (quand ? '<span class="ag-quand">' + quand + '</span>' : '') +
       '</div>' +
       '<span class="ag-type">' + esc(t.nom) + '</span>' +
       '<h3 class="ag-titre">' + esc(titre) + '</h3>' +
-      '<p class="ag-infos">' + horaire + (ev.lieu ? '<span class="ag-lieu">' + esc(ev.lieu) + '</span>' : '') + '</p>' +
+      '<p class="ag-infos">' + horaire + (l ? '<span class="ag-lieu">' + esc(l.nom) + '</span>' + adresse : '') + '</p>' +
       (ev.note ? '<p class="ag-note">' + esc(ev.note) + '</p>' : '') +
     '</article>';
   }
 
-  /* image absente : on tente le repli (image du type, puis photo de la page), sinon on garde le fond dégradé */
+  /* image absente : on tente l'image du type, sinon on garde le fond dégradé */
   piste.addEventListener('error', e => {
     const img = e.target;
     if(!(img instanceof HTMLImageElement)) return;
@@ -1443,9 +1456,8 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     const x = piste.scrollLeft;
     prec.disabled = x <= 2;
     suiv.disabled = x >= max - 2;
-    const vu = piste.clientWidth / piste.scrollWidth;
-    barre.style.width = (vu * 100) + '%';
-    barre.style.left = ((x / piste.scrollWidth) * 100) + '%';
+    barre.style.width = (piste.clientWidth / piste.scrollWidth * 100) + '%';
+    barre.style.left = (x / piste.scrollWidth * 100) + '%';
   }
   function pas(){
     const c = piste.querySelector('.ag-carte');
@@ -1459,16 +1471,20 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   addEventListener('resize', majDefilement);
 
   fetch('agenda.json?v=' + Date.now(), {cache:'no-store'})
-    .then(r => r.ok ? r.json() : {evenements:[]})
-    .catch(() => ({evenements:[]}))
+    .then(r => r.ok ? r.json() : {})
+    .catch(() => ({}))
     .then(d => {
-      const evs = (Array.isArray(d && d.evenements) ? d.evenements : [])
+      d = d || {};
+      const types = {}, lieux = {};
+      (Array.isArray(d.types) ? d.types : []).forEach(t => { if(t && t.id) types[t.id] = t; });
+      (Array.isArray(d.lieux) ? d.lieux : []).forEach(l => { if(l && l.id) lieux[l.id] = l; });
+      const evs = (Array.isArray(d.evenements) ? d.evenements : [])
         .filter(ev => ev && /^\d{4}-\d{2}-\d{2}$/.test(ev.date || '') && ev.date >= aujourdhui)
         .sort((a, b) => (a.date + (a.debut || '')).localeCompare(b.date + (b.debut || '')))
         .slice(0, LIMITE);
       if(!evs.length){ vide(); return; }
       piste.setAttribute('role', 'list');
-      piste.innerHTML = evs.map(carte).join('');
+      piste.innerHTML = evs.map(ev => carte(ev, types, lieux)).join('');
       majDefilement();
       if(document.fonts && document.fonts.ready) document.fonts.ready.then(majDefilement);
     });
