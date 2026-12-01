@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-01T20:51:22.387Z",
+  "maj": "2026-12-01T20:51:31.135Z",
   "types": [
     {
       "id": "celebration",
@@ -158,7 +158,7 @@
       "id": "emx52vb22394",
       "date": "2026-12-13",
       "type": "celebration",
-      "titre": "Culte",
+      "titre": "",
       "debut": "10:00",
       "fin": "12:00",
       "lieu": "gemeaux",
