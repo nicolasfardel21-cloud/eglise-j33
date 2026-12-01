@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-01T16:15:29.529Z",
+  "maj": "2026-12-01T18:44:55.837Z",
   "types": [
     {
       "id": "celebration",
@@ -7,7 +7,11 @@
       "debut": "10:00",
       "fin": "12:00",
       "image": "images/venir/Illustration_1.jpg",
-      "titreObligatoire": false
+      "titreObligatoire": false,
+      "styleDate": {
+        "fond": "fonce",
+        "texte": "blanc"
+      }
     },
     {
       "id": "louange",
@@ -15,7 +19,11 @@
       "debut": "19:30",
       "fin": "21:30",
       "image": "images/venir/Illustration_2.jpg",
-      "titreObligatoire": false
+      "titreObligatoire": false,
+      "styleDate": {
+        "fond": "fonce",
+        "texte": "blanc"
+      }
     },
     {
       "id": "priere",
@@ -23,7 +31,11 @@
       "debut": "20:30",
       "fin": "21:30",
       "image": "images/venir/Illustration_3.jpg",
-      "titreObligatoire": false
+      "titreObligatoire": false,
+      "styleDate": {
+        "fond": "fonce",
+        "texte": "blanc"
+      }
     },
     {
       "id": "bible",
@@ -31,7 +43,11 @@
       "debut": "20:30",
       "fin": "21:30",
       "image": "images/venir/Illustration_3.jpg",
-      "titreObligatoire": false
+      "titreObligatoire": false,
+      "styleDate": {
+        "fond": "fonce",
+        "texte": "blanc"
+      }
     },
     {
       "id": "maison",
@@ -39,7 +55,11 @@
       "debut": "20:30",
       "fin": "21:30",
       "image": "images/venir/Illustration_3.jpg",
-      "titreObligatoire": false
+      "titreObligatoire": false,
+      "styleDate": {
+        "fond": "fonce",
+        "texte": "blanc"
+      }
     },
     {
       "id": "special",
@@ -47,7 +67,11 @@
       "debut": "",
       "fin": "",
       "image": "images/venir/Illustration_3.jpg",
-      "titreObligatoire": true
+      "titreObligatoire": true,
+      "styleDate": {
+        "fond": "fonce",
+        "texte": "blanc"
+      }
     }
   ],
   "lieux": [
@@ -72,7 +96,8 @@
       "fin": "21:30",
       "lieu": "is-sur-tille",
       "note": "Repas partagé - Apportez un plat",
-      "image": "images/venir/Agenda_1.jpg"
+      "image": "images/venir/Agenda_1.jpg",
+      "styleDate": null
     }
   ]
 }
