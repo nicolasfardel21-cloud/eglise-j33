@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-01T20:47:01.674Z",
+  "maj": "2026-12-01T20:47:26.457Z",
   "types": [
     {
       "id": "celebration",
@@ -32,12 +32,12 @@
       "nom": "Soirée prière",
       "debut": "20:30",
       "fin": "21:30",
-      "image": "images/venir/Illustration_3.jpg",
+      "image": "images/venir/Agenda_2.jpg",
       "titreObligatoire": false,
       "styleDate": {
         "fond": "rectangle",
         "texte": "blanc",
-        "couleur": "#14213F"
+        "couleur": "#38432A"
       }
     },
     {
