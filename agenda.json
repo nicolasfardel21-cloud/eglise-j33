@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-01T19:17:03.968Z",
+  "maj": "2026-12-01T19:17:14.500Z",
   "types": [
     {
       "id": "celebration",
@@ -132,7 +132,7 @@
       "fin": "21:30",
       "lieu": "is-sur-tille",
       "note": "",
-      "image": null,
+      "image": "images/venir/Agenda_2.jpg",
       "styleDate": null
     }
   ]
