@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-01T19:16:04.663Z",
+  "maj": "2026-12-01T19:16:17.978Z",
   "types": [
     {
       "id": "celebration",
@@ -109,6 +109,18 @@
       "lieu": "is-sur-tille",
       "note": "",
       "image": "images/venir/Agenda_2.jpg",
+      "styleDate": null
+    },
+    {
+      "id": "emx52vb22394",
+      "date": "2026-12-13",
+      "type": "celebration",
+      "titre": "Culte",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "gemeaux",
+      "note": "",
+      "image": "images/venir/Agenda_3.jpg",
       "styleDate": null
     }
   ]
