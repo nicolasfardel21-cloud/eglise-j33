@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-01T20:48:15.003Z",
+  "maj": "2026-12-01T20:51:22.387Z",
   "types": [
     {
       "id": "celebration",
@@ -146,7 +146,7 @@
       "id": "emx52uavifku",
       "date": "2026-12-08",
       "type": "priere",
-      "titre": "Prière",
+      "titre": "",
       "debut": "20:30",
       "fin": "21:30",
       "lieu": "is-sur-tille",
