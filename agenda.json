@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-01T19:15:13.363Z",
+  "maj": "2026-12-01T19:15:31.086Z",
   "types": [
     {
       "id": "celebration",
@@ -97,6 +97,18 @@
       "lieu": "is-sur-tille",
       "note": "Repas partagé - Apportez un plat",
       "image": "images/venir/Agenda_1.jpg",
+      "styleDate": null
+    },
+    {
+      "id": "emx52uavifku",
+      "date": "2026-12-08",
+      "type": "priere",
+      "titre": "",
+      "debut": "20:30",
+      "fin": "21:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": "images/venir/Agenda_2.jpg",
       "styleDate": null
     }
   ]
