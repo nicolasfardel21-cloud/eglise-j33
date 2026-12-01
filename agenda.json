@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-01T19:16:17.978Z",
+  "maj": "2026-12-01T19:16:47.264Z",
   "types": [
     {
       "id": "celebration",
@@ -121,6 +121,18 @@
       "lieu": "gemeaux",
       "note": "",
       "image": "images/venir/Agenda_3.jpg",
+      "styleDate": null
+    },
+    {
+      "id": "emx52vxnk2eu",
+      "date": "2026-12-22",
+      "type": "priere",
+      "titre": "Prière",
+      "debut": "20:30",
+      "fin": "21:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
       "styleDate": null
     }
   ]
