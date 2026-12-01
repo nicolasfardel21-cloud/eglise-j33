@@ -1422,6 +1422,10 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     piste.innerHTML = '<p class="ag-vide">Les prochaines dates arrivent très bientôt. En attendant, suivez-nous sur <a href="https://www.instagram.com/eglise_j33/" target="_blank" rel="noopener">Instagram</a> ou <a href="#venue">écrivez-nous</a>.</p>';
   }
 
+  /* version ajoutée aux images (date du dernier enregistrement de l'admin) : un nom Agenda_N réutilisé
+     après une suppression ne ressort pas l'ancienne photo du cache du navigateur */
+  let version = '';
+  const avecVersion = u => u && version ? u + (u.includes('?') ? '&' : '?') + 'v=' + version : u;
   function carte(ev, types, lieux){
     const t = types[ev.type] || { nom:'Rendez-vous', image:'' };
     const l = lieux[ev.lieu] || null;
@@ -1431,8 +1435,8 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     const h1 = heure(ev.debut), h2 = heure(ev.fin);
     const horaire = h1 ? (h2 ? h1 + ' <span class="sep">//</span> ' + h2 : h1) : '';
     const quand = ev.date === aujourdhui ? 'Aujourd\'hui' : ev.date === demain ? 'Demain' : '';
-    const img = ev.image || t.image || '';
-    const repli = ev.image && t.image && t.image !== ev.image ? t.image : '';
+    const img = avecVersion(ev.image || t.image || '');
+    const repli = ev.image && t.image && t.image !== ev.image ? avecVersion(t.image) : '';
     const st = styleDate(ev, t);
     const libelle = JOURS_LONGS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS_LONGS[d.getMonth()] + ' — ' + titre;
     const adresse = l && l.adresse ? '<a class="ag-adresse" href="https://www.google.com/maps/search/?api=1&amp;query=' +
@@ -1498,6 +1502,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
         .slice(0, LIMITE);
       if(!evs.length){ vide(); return; }
       piste.setAttribute('role', 'list');
+      version = String(d.maj || '').replace(/\D/g, '').slice(0, 14);
       piste.innerHTML = evs.map(ev => carte(ev, types, lieux)).join('');
       majDefilement();
       if(document.fonts && document.fonts.ready) document.fonts.ready.then(majDefilement);
