@@ -509,24 +509,28 @@ section{padding:110px 28px;max-width:1500px;margin:0 auto}
   background:radial-gradient(circle at 30% 20%, var(--bleu-pale), transparent 65%),radial-gradient(circle at 75% 80%, rgba(var(--or-rgb),.18), transparent 55%),#EDEAE2}
 .ag-visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .ag-carte:hover .ag-visuel img{transform:scale(1.05)}
-/* date sur la photo : fond et couleur réglés dans agenda-admin.html (par type, ou pour une date)
-   f-difference = fusion charte J33 (avec voile discret pour la lisibilité) ; f-fonce / f-dore / f-blanc = rectangle
-   plein dans l'angle ; f-aucun = texte seul. t-blanc / t-fonce / t-dore = couleur du texte (sauf difference). */
+/* date sur la photo : réglée dans agenda-admin.html (par type, ou pour une date)
+   f-rectangle = rectangle plein dans l'angle, couleur du type (style en ligne) ; f-difference = fusion charte J33
+   (avec voile discret pour la lisibilité) ; f-aucun = texte seul. t-blanc / t-fonce / t-dore = couleur du texte.
+   Le bloc a une taille fixe, calée sur la taille du chiffre : toutes les vignettes sont identiques. */
 .ag-visuel.voile::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(ellipse 85% 60% at 0% 0%, rgba(12,17,28,.72), rgba(12,17,28,.35) 45%, transparent 75%)}
-.ag-date{position:absolute;left:0;top:0;z-index:2;display:flex;flex-direction:column;align-items:center;padding:14px 16px 12px;
+.ag-visuel{--ag-num:calc((clamp(3.4rem,5.4vw,4.6rem)) * var(--zc))}
+.ag-date{position:absolute;left:0;top:0;z-index:2;width:calc(var(--ag-num) * 1.36);height:calc(var(--ag-num) * 1.62);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
   font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;color:#fff;line-height:.9}
-.ag-date.f-fonce{background:#0C111C} .ag-date.f-dore{background:var(--or)} .ag-date.f-blanc{background:#fff}
 .ag-date.t-blanc{color:#fff} .ag-date.t-fonce{color:var(--encre)} .ag-date.t-dore{color:var(--or)}
 .ag-date.f-difference{color:#fff;mix-blend-mode:difference}
-.ag-jour,.ag-mois{font-size:calc((1.15rem) * var(--zc));letter-spacing:.08em}
-.ag-num{font-size:calc((clamp(3.4rem,5.4vw,4.6rem)) * var(--zc));letter-spacing:.01em;margin:4px 0 2px}
+.ag-jour,.ag-mois{font-size:calc(var(--ag-num) * .26);letter-spacing:.08em}
+.ag-num{font-size:var(--ag-num);letter-spacing:.01em;margin:4px 0 2px}
 /* étiquette dorée : premier plan, sans fusion */
 .ag-quand{position:absolute;right:12px;bottom:12px;z-index:3;background:var(--or);color:#fff;
   font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border-radius:2px}
-.ag-type{display:block;margin-top:16px;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
+.ag-type{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
+.ag-type i{flex:none;width:10px;height:10px;border-radius:2px}
 .ag-titre{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;line-height:1.08;
   font-size:calc((clamp(1.2rem,1.7vw,1.45rem)) * var(--zc));margin-top:8px}
+.ag-carte > .ag-titre:nth-child(2){margin-top:16px}
 .ag-infos{margin-top:8px;font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--encre)}
 .ag-infos .sep{color:var(--or);padding:0 4px}
 .ag-infos .ag-lieu{display:block;font-weight:300;color:var(--gris);margin-top:2px}
@@ -1386,12 +1390,20 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   const suiv = document.getElementById('agSuiv');
   const barre = document.getElementById('agProgres');
   const LIMITE = 6;
-  const STYLE_DEFAUT = { fond:'fonce', texte:'blanc' };
-  const FONDS = ['difference','fonce','dore','blanc','aucun'], TEXTES = ['blanc','fonce','dore'];
+  const STYLE_DEFAUT = { fond:'rectangle', texte:'blanc', couleur:'#0C111C' };
+  const FONDS = ['rectangle','difference','aucun'], TEXTES = ['blanc','fonce','dore'];
+  /* anciens réglages (rectangle foncé / doré / blanc) → rectangle + couleur */
+  const ANCIENS = { fonce:'#0C111C', dore:'#BD891E', blanc:'#FFFFFF' };
+  const migrer = s => { s = Object.assign({}, s || {}); if(ANCIENS[s.fond]){ if(!s.couleur) s.couleur = ANCIENS[s.fond]; s.fond = 'rectangle'; } return s; };
+  const hexOk = c => /^#[0-9a-f]{6}$/i.test(c || '');
+  const COULEUR_TYPE = { celebration:'#BD891E', louange:'#561C29', priere:'#14213F', bible:'#38432A', maison:'#82381F', special:'#0C111C' };
   function styleDate(ev, t){
-    const s = Object.assign({}, STYLE_DEFAUT, (t && t.styleDate) || {}, ev.styleDate || {});
+    const st = Object.assign({}, (t && t.styleDate) || {});
+    if(!st.couleur && t && COULEUR_TYPE[t.id]) st.couleur = COULEUR_TYPE[t.id];
+    const s = Object.assign({}, STYLE_DEFAUT, migrer(st), migrer(ev.styleDate));
     if(!FONDS.includes(s.fond)) s.fond = STYLE_DEFAUT.fond;
     if(!TEXTES.includes(s.texte)) s.texte = STYLE_DEFAUT.texte;
+    if(!hexOk(s.couleur)) s.couleur = STYLE_DEFAUT.couleur;
     return s;
   }
   const JOURS = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
@@ -1414,7 +1426,8 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     const t = types[ev.type] || { nom:'Rendez-vous', image:'' };
     const l = lieux[ev.lieu] || null;
     const d = new Date(ev.date + 'T12:00:00');
-    const titre = (ev.titre || '').trim() || t.nom;
+    const titrePropre = (ev.titre || '').trim();
+    const titre = titrePropre || t.nom;
     const h1 = heure(ev.debut), h2 = heure(ev.fin);
     const horaire = h1 ? (h2 ? h1 + ' <span class="sep">//</span> ' + h2 : h1) : '';
     const quand = ev.date === aujourdhui ? 'Aujourd\'hui' : ev.date === demain ? 'Demain' : '';
@@ -1427,11 +1440,12 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     return '<article class="ag-carte" role="listitem" aria-label="' + esc(libelle) + '">' +
       '<div class="ag-visuel' + (st.fond === 'difference' ? ' voile' : '') + '">' +
         (img ? '<img src="' + esc(img) + '" data-replis="' + esc(repli) + '" alt="" loading="lazy" decoding="async">' : '') +
-        '<div class="ag-date f-' + st.fond + ' t-' + st.texte + '" aria-hidden="true"><span class="ag-jour">' + JOURS[d.getDay()] + '</span>' +
+        '<div class="ag-date f-' + st.fond + ' t-' + st.texte + '"' + (st.fond === 'rectangle' ? ' style="background:' + st.couleur + '"' : '') + ' aria-hidden="true"><span class="ag-jour">' + JOURS[d.getDay()] + '</span>' +
           '<span class="ag-num">' + d.getDate() + '</span><span class="ag-mois">' + MOIS[d.getMonth()] + '</span></div>' +
         (quand ? '<span class="ag-quand">' + quand + '</span>' : '') +
       '</div>' +
-      '<span class="ag-type">' + esc(t.nom) + '</span>' +
+      /* sans titre propre, le nom du type sert de titre : pas de ligne dorée en double */
+      (titrePropre ? '<span class="ag-type"><i style="background:' + st.couleur + '"></i>' + esc(t.nom) + '</span>' : '') +
       '<h3 class="ag-titre">' + esc(titre) + '</h3>' +
       '<p class="ag-infos">' + horaire + (l ? '<span class="ag-lieu">' + esc(l.nom) + '</span>' + adresse : '') + '</p>' +
       (ev.note ? '<p class="ag-note">' + esc(ev.note) + '</p>' : '') +
