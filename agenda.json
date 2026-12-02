@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-02T14:50:02.821Z",
+  "maj": "2026-12-02T14:50:43.780Z",
   "types": [
     {
       "id": "celebration",
@@ -90,7 +90,7 @@
       "nom": "Célébration de Noël",
       "debut": "10:30",
       "fin": "14:00",
-      "image": null,
+      "image": "images/venir/Agenda_1.jpg",
       "titreObligatoire": false,
       "styleDate": {
         "fond": "rectangle",
