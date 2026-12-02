@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-02T12:09:42.209Z",
+  "maj": "2026-12-02T12:10:03.833Z",
   "types": [
     {
       "id": "celebration",
@@ -135,7 +135,9 @@
       "code": "#FFFFFF"
     }
   ],
-  "detours": {},
+  "detours": {
+    "images/venir/Agenda_2.jpg": "images/venir/Agenda_2_detour.png"
+  },
   "evenements": [
     {
       "id": "emx4u6ajl0",
