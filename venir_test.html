@@ -569,18 +569,27 @@ section{padding:110px 28px;max-width:1500px;margin:0 auto}
 /* ---------- calendrier du mois (fond clair, bandeau du menu toujours visible au-dessus) ---------- */
 body.cal-ouvert{overflow:hidden}
 body.cal-ouvert nav{background:#fff !important;box-shadow:0 1px 0 var(--ligne-l)}
-body.cal-ouvert nav::before,body.cal-ouvert nav::after{opacity:0 !important}
+/* le dégradé du bandeau n'est plus masqué : sur le fond blanc il est invisible, et rien ne « revient » à la fermeture */
 body.page-venir.cal-ouvert nav .marque{color:var(--encre) !important}
 body.page-venir.cal-ouvert .burger span{background:var(--encre) !important}
-.cal{position:fixed;left:0;right:0;bottom:0;top:var(--cal-haut,62px);z-index:90;background:#fff;overflow-y:auto;overscroll-behavior:contain;
+.cal{position:fixed;left:0;right:0;bottom:0;top:0;z-index:90;   /* part du haut de l'écran, sous le bandeau : aucun interstice */
+  background:#fff;overflow-y:auto;overscroll-behavior:contain;
   opacity:0;transition:opacity .35s ease}
 .cal.vu{opacity:1}
 /* fermeture : simple fondu, sans mouvement */
 .cal{transition:opacity .35s ease}
 .cal.sort{opacity:0}
 .cal[hidden]{display:none}
-.cal-int{position:relative;max-width:1500px;margin:0 auto;padding:22px 44px 48px}
-.cal-fermer{position:absolute;right:40px;top:26px;z-index:2;background:none;border:0;cursor:pointer;font-size:1.6rem;line-height:1;color:var(--encre);padding:6px;transition:color .25s}
+.cal-int{position:relative;max-width:1500px;margin:0 auto;padding:calc(var(--cal-haut,62px) + 22px) 44px 24px}
+/* écrans d'ordinateur peu hauts : en-tête plus compact */
+@media(min-width:900px) and (max-height:820px){
+  .cal-int{padding-top:calc(var(--cal-haut,62px) + 14px)}
+  .cal-tete{margin-bottom:12px}
+  .cal-tete .eyebrow{margin-bottom:4px}
+  .cal-titre{font-size:calc((clamp(2rem,6.2vh,3.6rem)) * var(--zc))}
+  .cal-fermer{top:calc(var(--cal-haut,62px) + 14px)}
+}
+.cal-fermer{position:absolute;right:40px;top:calc(var(--cal-haut,62px) + 26px);z-index:2;background:none;border:0;cursor:pointer;font-size:1.6rem;line-height:1;color:var(--encre);padding:6px;transition:color .25s}
 .cal-fermer:hover{color:var(--or)}
 .cal-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:22px}
 .cal-tete .eyebrow{margin-bottom:8px}
@@ -594,7 +603,7 @@ body.page-venir.cal-ouvert .burger span{background:var(--encre) !important}
 .cal-jours,.cal-grille{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .cal-jours{margin-bottom:8px}
 .cal-jours span{font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);padding-left:4px}
-.cal-grille{grid-auto-rows:118px}
+.cal-grille{grid-auto-rows:var(--cal-rang,118px)}   /* hauteur calculée en JS : 6 semaines tiennent toujours dans l'écran */
 .cal-case{position:relative;border-top:1px solid var(--ligne);padding-top:22px;min-width:0}
 .cal-num{position:absolute;left:4px;top:4px;font-size:.82rem;font-weight:400;letter-spacing:.04em}
 .cal-case.hors .cal-num,.cal-case.passe .cal-num{color:rgba(16,22,34,.24)}
@@ -610,25 +619,31 @@ body.page-venir.cal-ouvert .burger span{background:var(--encre) !important}
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* padding-top : les accents des capitales ne sont pas rognés */
 .cal-vh{bottom:6px;font-size:.66rem;font-weight:500;letter-spacing:.14em;color:rgba(243,239,228,.78)}
 .cal-case.passe .cal-vg{opacity:.5}
+/* cases basses (petits écrans d'ordinateur) : texte de vignette plus compact */
+.cal.compact .cal-case{padding-top:19px}
+.cal.compact .cal-num{top:2px}
+.cal.compact .cal-vt{bottom:16px;font-size:.78rem;line-height:1}
+.cal.compact .cal-vh{bottom:5px;font-size:.58rem;line-height:1}
+.cal.compact .cal-plus{top:23px;font-size:.64rem;padding:2px 6px}
 .cal-plus{position:absolute;right:6px;top:27px;z-index:2;background:var(--or);color:#fff;border:0;cursor:pointer;font:700 .7rem 'Archivo',sans-serif;padding:3px 7px;border-radius:2px}
 .cal-vg.arrive{animation:calArrive .55s cubic-bezier(.2,.7,.2,1) both}
 @keyframes calArrive{from{opacity:0;transform:translateY(10px) scale(.96)}}
 /* --- détail d'un jour (plusieurs événements, ou clic sur une vignette) --- */
-.cal-detail{position:fixed;left:0;right:0;bottom:0;top:var(--cal-haut,62px);z-index:91;background:rgba(255,255,255,.97);overflow-y:auto;overscroll-behavior:contain}
+.cal-detail{position:fixed;left:0;right:0;bottom:0;top:0;z-index:91;background:rgba(255,255,255,.97);overflow-y:auto;overscroll-behavior:contain}
 .cal-detail[hidden]{display:none}
-.cal-detail-int{position:relative;max-width:1100px;margin:0 auto;padding:30px 44px 48px}
+.cal-detail-int{position:relative;max-width:1100px;margin:0 auto;padding:calc(var(--cal-haut,62px) + 30px) 44px 48px}
 .cal-detail-titre{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:calc((clamp(1.6rem,3vw,2.4rem)) * var(--zc));margin:10px 0 24px}
 .cal-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,280px));gap:24px 18px}
 .cal-cartes .ag-carte{flex:none;width:auto}
 /* --- mobile / tablette : mini-calendrier à pastilles + vignettes du jour choisi --- */
 @media(max-width:899px){
-  .cal-int{padding:20px 20px 40px}
-  .cal-fermer{right:14px;top:16px}
+  .cal-int{padding:calc(var(--cal-haut,62px) + 20px) 20px 40px}
+  .cal-fermer{right:14px;top:calc(var(--cal-haut,62px) + 16px)}
   .cal-tete{flex-direction:column;align-items:stretch;margin-bottom:16px}
   .cal-nav{justify-content:space-between}
   .cal-bureau{display:none}
   .cal-mobile{display:block}
-  .cal-detail-int{padding:24px 20px 40px}
+  .cal-detail-int{padding:calc(var(--cal-haut,62px) + 24px) 20px 40px}
 }
 .cal-mjours,.cal-mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
 .cal-mjours{font-size:.62rem;letter-spacing:.1em;color:var(--gris);margin-bottom:6px}
@@ -1704,7 +1719,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     document.getElementById('calDetailFermer').focus();
   }
   const fermerDetail = () => { document.getElementById('calDetail').hidden = true; };
-  function hauteurNav(){ cal.style.setProperty('--cal-haut', (nav ? nav.offsetHeight : 62) + 'px'); document.getElementById('calDetail').style.setProperty('--cal-haut', (nav ? nav.offsetHeight : 62) + 'px'); }
+  function hauteurNav(){ cal.style.setProperty('--cal-haut', Math.ceil(nav ? nav.getBoundingClientRect().height : 62) + 'px'); }
   /* les vignettes visibles dans la bande « volent » jusqu'à leur case (ordinateur) */
   function envol(){
     if(reduitMvt() || window.matchMedia('(max-width:899px)').matches) return;
@@ -1729,6 +1744,18 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     });
   }
   const reduitMvt = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ordinateur : hauteur d'une semaine = place restante / 6 (même pour un mois de 4 ou 5 semaines,
+     pour que les premières semaines ne bougent pas d'un mois à l'autre) */
+  function ajusterRangs(){
+    if(cal.hidden || window.matchMedia('(max-width:899px)').matches) return;
+    const g = cal.querySelector('.cal-grille'); if(!g) return;
+    const haut = g.getBoundingClientRect().top - cal.getBoundingClientRect().top + cal.scrollTop;
+    const bas = parseFloat(getComputedStyle(cal.querySelector('.cal-int')).paddingBottom) || 24;
+    const ecart = parseFloat(getComputedStyle(g).rowGap) || 8;
+    const h = Math.floor((cal.clientHeight - haut - bas - ecart * 5) / 6);
+    cal.style.setProperty('--cal-rang', Math.max(72, Math.min(150, h)) + 'px');
+    cal.classList.toggle('compact', h < 96);
+  }
   function ouvrirCal(){
     if(fermeture){ clearTimeout(fermeture); fermeture = null; cal.classList.remove('sort'); }
     if(document.body.classList.contains('menu-ouvert') && typeof basculerMenu === 'function') basculerMenu();
@@ -1746,6 +1773,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     hauteurNav();
     rendreCal();
     cal.hidden = false; cal.scrollTop = 0;
+    ajusterRangs();
     document.body.classList.add('cal-ouvert');
     if(typeof lenis !== 'undefined' && lenis) lenis.stop();
     envol();
@@ -1756,10 +1784,11 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   function fermerCal(rapide){
     if(cal.hidden || fermeture) return;
     fermerDetail();
+    /* le bandeau reprend son aspect normal dès le début du fondu (ses couleurs ont leur propre transition) */
+    document.body.classList.remove('cal-ouvert');
     const fin = () => {
       fermeture = null;
       cal.hidden = true; cal.classList.remove('vu', 'sort');
-      document.body.classList.remove('cal-ouvert');
       if(typeof lenis !== 'undefined' && lenis && !document.body.classList.contains('menu-ouvert')) lenis.start();
     };
     if(rapide === true || reduitMvt()) fin();
@@ -1783,7 +1812,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   /* ouvrir le menu ferme le calendrier (le bandeau reste accessible) */
   const burger = document.getElementById('btnBurger');
   if(burger) burger.addEventListener('click', () => { if(!cal.hidden) fermerCal(true); }, true);
-  addEventListener('resize', () => { if(!cal.hidden){ hauteurNav(); rendreCal(); } });
+  addEventListener('resize', () => { if(!cal.hidden){ hauteurNav(); rendreCal(); ajusterRangs(); } });
 
   fetch('agenda.json?v=' + Date.now(), {cache:'no-store'})
     .then(r => r.ok ? r.json() : {})
