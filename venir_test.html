@@ -575,9 +575,9 @@ body.page-venir.cal-ouvert .burger span{background:var(--encre) !important}
 .cal{position:fixed;left:0;right:0;bottom:0;top:var(--cal-haut,62px);z-index:90;background:#fff;overflow-y:auto;overscroll-behavior:contain;
   opacity:0;transition:opacity .35s ease}
 .cal.vu{opacity:1}
-/* fermeture : simple sortie en fondu avec un léger glissement vers le bas */
-.cal{transition:opacity .3s ease,transform .3s ease}
-.cal.sort{opacity:0;transform:translateY(18px)}
+/* fermeture : simple fondu, sans mouvement */
+.cal{transition:opacity .35s ease}
+.cal.sort{opacity:0}
 .cal[hidden]{display:none}
 .cal-int{position:relative;max-width:1500px;margin:0 auto;padding:22px 44px 48px}
 .cal-fermer{position:absolute;right:40px;top:26px;z-index:2;background:none;border:0;cursor:pointer;font-size:1.6rem;line-height:1;color:var(--encre);padding:6px;transition:color .25s}
@@ -1763,7 +1763,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
       if(typeof lenis !== 'undefined' && lenis && !document.body.classList.contains('menu-ouvert')) lenis.start();
     };
     if(rapide === true || reduitMvt()) fin();
-    else { cal.classList.add('sort'); fermeture = setTimeout(fin, 300); }
+    else { cal.classList.add('sort'); fermeture = setTimeout(fin, 350); }
     if(retourFocus && retourFocus.focus) retourFocus.focus({ preventScroll:true });
   }
   btnMois.addEventListener('click', ouvrirCal);
