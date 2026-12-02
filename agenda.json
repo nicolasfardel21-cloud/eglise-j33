@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-02T12:40:38.861Z",
+  "maj": "2026-12-02T14:48:08.676Z",
   "types": [
     {
       "id": "celebration",
@@ -82,6 +82,20 @@
         "fond": "rectangle",
         "texte": "blanc",
         "couleur": "#0C111C",
+        "devant": false
+      }
+    },
+    {
+      "id": "tmx68qb4ztmr",
+      "nom": "Célébration de Noël",
+      "debut": "10:30",
+      "fin": "14:00",
+      "image": null,
+      "titreObligatoire": false,
+      "styleDate": {
+        "fond": "rectangle",
+        "texte": "blanc",
+        "couleur": "#82381F",
         "devant": false
       }
     }
