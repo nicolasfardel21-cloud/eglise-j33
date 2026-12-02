@@ -572,6 +572,10 @@ body.cal-ouvert nav{background:#fff !important;box-shadow:0 1px 0 var(--ligne-l)
 /* le dégradé du bandeau n'est plus masqué : sur le fond blanc il est invisible, et rien ne « revient » à la fermeture */
 body.page-venir.cal-ouvert nav .marque{color:var(--encre) !important}
 body.page-venir.cal-ouvert .burger span{background:var(--encre) !important}
+/* menu ouvert par-dessus le calendrier : le bandeau reprend l'aspect du menu */
+body.cal-ouvert.menu-ouvert nav{background:transparent !important;box-shadow:none}
+body.page-venir.cal-ouvert.menu-ouvert nav .marque{color:var(--creme) !important}
+body.page-venir.cal-ouvert.menu-ouvert .burger span{background:var(--creme) !important}
 .cal{position:fixed;left:0;right:0;bottom:0;top:0;z-index:90;   /* part du haut de l'écran, sous le bandeau : aucun interstice */
   background:#fff;overflow-y:auto;overscroll-behavior:contain;
   opacity:0;transition:opacity .35s ease}
@@ -628,11 +632,11 @@ body.page-venir.cal-ouvert .burger span{background:var(--encre) !important}
 .cal-plus{position:absolute;right:6px;top:27px;z-index:2;background:var(--or);color:#fff;border:0;cursor:pointer;font:700 .7rem 'Archivo',sans-serif;padding:3px 7px;border-radius:2px}
 .cal-vg.arrive{animation:calArrive .55s cubic-bezier(.2,.7,.2,1) both}
 @keyframes calArrive{from{opacity:0;transform:translateY(10px) scale(.96)}}
-/* --- détail d'un jour (plusieurs événements, ou clic sur une vignette) --- */
-.cal-detail{position:fixed;left:0;right:0;bottom:0;top:0;z-index:91;background:rgba(255,255,255,.97);overflow-y:auto;overscroll-behavior:contain}
-.cal-detail[hidden]{display:none}
-.cal-detail-int{position:relative;max-width:1100px;margin:0 auto;padding:calc(var(--cal-haut,62px) + 30px) 44px 48px}
-.cal-detail-titre{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:calc((clamp(1.6rem,3vw,2.4rem)) * var(--zc));margin:10px 0 24px}
+/* --- rendez-vous du jour choisi, sous le tableau (comme sur mobile) --- */
+.cal-jourpc{scroll-margin-top:calc(var(--cal-haut,62px) + 16px)}
+.cal-jourpc:empty{display:none}
+.cal-case.sel .cal-vg{box-shadow:0 0 0 3px var(--or)}
+.cal-case.sel .cal-num{color:var(--or);font-weight:600}
 .cal-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,280px));gap:24px 18px}
 .cal-cartes .ag-carte{flex:none;width:auto}
 /* --- mobile / tablette : mini-calendrier à pastilles + vignettes du jour choisi --- */
@@ -643,7 +647,6 @@ body.page-venir.cal-ouvert .burger span{background:var(--encre) !important}
   .cal-nav{justify-content:space-between}
   .cal-bureau{display:none}
   .cal-mobile{display:block}
-  .cal-detail-int{padding:calc(var(--cal-haut,62px) + 24px) 20px 40px}
 }
 .cal-mjours,.cal-mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
 .cal-mjours{font-size:.62rem;letter-spacing:.1em;color:var(--gris);margin-bottom:6px}
@@ -1041,14 +1044,6 @@ window.tailleDeclaree = function(el){
     <div class="cal-bureau" id="calBureau"></div>
     <div class="cal-mobile" id="calMobile"></div>
   </div>
-  <div class="cal-detail" id="calDetail" hidden>
-    <div class="cal-detail-int">
-      <button type="button" class="cal-fermer" id="calDetailFermer" aria-label="Retour au calendrier">✕</button>
-      <span class="eyebrow" id="calDetailNb"></span>
-      <h3 class="cal-detail-titre" id="calDetailTitre"></h3>
-      <div class="cal-cartes" id="calDetailCartes" role="list"></div>
-    </div>
-  </div>
 </div>
 
 <footer>
@@ -1138,7 +1133,7 @@ function basculerMenu(){
   const ouvert = document.body.classList.toggle('menu-ouvert');
   document.getElementById('btnBurger').setAttribute('aria-expanded', ouvert);
   document.getElementById('menuOverlay').setAttribute('aria-hidden', !ouvert);
-  if(lenis){ ouvert ? lenis.stop() : lenis.start(); }
+  if(lenis){ ouvert ? lenis.stop() : (document.body.classList.contains('cal-ouvert') ? lenis.stop() : lenis.start()); }
   clearTimeout(_minuterieMenuPret);
   document.body.classList.remove('menu-pret');
   if(ouvert){
@@ -1681,12 +1676,12 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     let n = 0;
     jours.forEach(d => {
       const iso = isoLocal(d), dans = d.getMonth() === m, evs = dans ? (parJour[iso] || []) : [];
-      const cls = 'cal-case' + (dans ? '' : ' hors') + (dans && iso < aujourdhui ? ' passe' : '') + (iso === aujourdhui ? ' auj' : '');
-      h += '<div class="' + cls + '"><span class="cal-num">' + d.getDate() + '</span>' +
+      const cls = 'cal-case' + (dans ? '' : ' hors') + (dans && iso < aujourdhui ? ' passe' : '') + (iso === aujourdhui ? ' auj' : '') + (iso === jourPc ? ' sel' : '');
+      h += '<div class="' + cls + '" data-jour="' + iso + '"><span class="cal-num">' + d.getDate() + '</span>' +
         (evs.length ? vignetteCase(evs[0], n++) + (evs.length > 1 ? '<button type="button" class="cal-plus" data-jour="' + iso + '" aria-label="' + (evs.length - 1) + ' autre(s) rendez-vous ce jour">+' + (evs.length - 1) + '</button>' : '') : '') +
         '</div>';
     });
-    document.getElementById('calBureau').innerHTML = h + '</div>';
+    document.getElementById('calBureau').innerHTML = h + '</div><div class="cal-jourpc" id="calJourPc">' + blocJour(jourPc) + '</div>';
     /* mobile */
     if(!jourSel || jourSel.slice(0, 7) !== isoLocal(new Date(a, m, 1, 12)).slice(0, 7)){
       const duMois = Object.keys(parJour).filter(k => k.slice(0, 7) === isoLocal(new Date(a, m, 1, 12)).slice(0, 7)).sort();
@@ -1709,16 +1704,23 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     } else mh += '<p class="cal-rien">Aucun rendez-vous ce mois-ci pour l\'instant.</p>';
     document.getElementById('calMobile').innerHTML = mh;
   }
-  function ouvrirDetail(iso){
-    const evs = parJour[iso] || []; if(!evs.length) return;
+  /* ordinateur : rendez-vous du jour choisi, affichés sous le tableau */
+  let jourPc = null;
+  function blocJour(iso){
+    const evs = iso && parJour[iso]; if(!evs || !evs.length) return '';
     const d = new Date(iso + 'T12:00:00');
-    document.getElementById('calDetailNb').textContent = evs.length + ' rendez-vous';
-    document.getElementById('calDetailTitre').textContent = JOURS_LONGS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS_LONGS[d.getMonth()];
-    document.getElementById('calDetailCartes').innerHTML = evs.map(ev => carte(ev, typesC, lieuxC)).join('');
-    document.getElementById('calDetail').hidden = false;
-    document.getElementById('calDetailFermer').focus();
+    return '<div class="cal-sep"></div><span class="eyebrow">' + evs.length + ' rendez-vous</span>' +
+      '<div class="cal-mtitre">' + JOURS_LONGS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS_LONGS[d.getMonth()] + '</div>' +
+      '<div class="cal-cartes" role="list">' + evs.map(ev => carte(ev, typesC, lieuxC)).join('') + '</div>';
   }
-  const fermerDetail = () => { document.getElementById('calDetail').hidden = true; };
+  function choisirJourPc(iso){
+    jourPc = iso;
+    cal.querySelectorAll('.cal-case').forEach(c => c.classList.toggle('sel', c.dataset.jour === iso));
+    const bloc = document.getElementById('calJourPc');
+    bloc.innerHTML = blocJour(iso);
+    const cible = bloc.getBoundingClientRect().top - cal.getBoundingClientRect().top + cal.scrollTop - (parseFloat(getComputedStyle(cal).getPropertyValue('--cal-haut')) || 62) - 16;
+    cal.scrollTo({ top: cible, behavior: reduitMvt() ? 'auto' : 'smooth' });
+  }
   function hauteurNav(){ cal.style.setProperty('--cal-haut', Math.ceil(nav ? nav.getBoundingClientRect().height : 62) + 'px'); }
   /* les vignettes visibles dans la bande « volent » jusqu'à leur case (ordinateur) */
   function envol(){
@@ -1769,7 +1771,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     moisMin = Math.min(courant, moisVu);
     const dernier = tous.length ? new Date(tous[tous.length - 1].date + 'T12:00:00') : now;
     moisMax = Math.max(moisVu, cleMois(dernier.getFullYear(), dernier.getMonth()));
-    jourSel = null;
+    jourSel = jourPc = null;
     hauteurNav();
     rendreCal();
     cal.hidden = false; cal.scrollTop = 0;
@@ -1783,7 +1785,6 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   let fermeture = null;
   function fermerCal(rapide){
     if(cal.hidden || fermeture) return;
-    fermerDetail();
     /* le bandeau reprend son aspect normal dès le début du fondu (ses couleurs ont leur propre transition) */
     document.body.classList.remove('cal-ouvert');
     const fin = () => {
@@ -1797,21 +1798,21 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   }
   btnMois.addEventListener('click', ouvrirCal);
   document.getElementById('calFermer').addEventListener('click', () => fermerCal());
-  document.getElementById('calDetailFermer').addEventListener('click', fermerDetail);
-  document.getElementById('calPrec').addEventListener('click', () => { if(moisVu > moisMin){ moisVu--; jourSel = null; rendreCal(); cal.scrollTop = 0; } });
-  document.getElementById('calSuiv').addEventListener('click', () => { if(moisVu < moisMax){ moisVu++; jourSel = null; rendreCal(); cal.scrollTop = 0; } });
+  document.getElementById('calPrec').addEventListener('click', () => { if(moisVu > moisMin){ moisVu--; jourSel = jourPc = null; rendreCal(); ajusterRangs(); cal.scrollTop = 0; } });
+  document.getElementById('calSuiv').addEventListener('click', () => { if(moisVu < moisMax){ moisVu++; jourSel = jourPc = null; rendreCal(); ajusterRangs(); cal.scrollTop = 0; } });
   cal.addEventListener('click', e => {
-    const b = e.target.closest('.cal-vg, .cal-plus'); if(b){ ouvrirDetail(b.dataset.jour); return; }
+    const b = e.target.closest('.cal-vg, .cal-plus'); if(b){ choisirJourPc(b.dataset.jour); return; }
     const m = e.target.closest('.cal-m'); if(m && !m.disabled){ jourSel = m.dataset.jour; rendreCal(); }
   });
   cal.addEventListener('error', surErreurImage, true);
+  /* Échap : ferme d'abord le menu s'il est ouvert par-dessus, sinon le calendrier */
   document.addEventListener('keydown', e => {
-    if(e.key !== 'Escape' || cal.hidden) return;
-    if(!document.getElementById('calDetail').hidden) fermerDetail(); else fermerCal();
-  });
-  /* ouvrir le menu ferme le calendrier (le bandeau reste accessible) */
-  const burger = document.getElementById('btnBurger');
-  if(burger) burger.addEventListener('click', () => { if(!cal.hidden) fermerCal(true); }, true);
+    if(e.key !== 'Escape' || cal.hidden || document.body.classList.contains('menu-ouvert')) return;
+    fermerCal();
+  }, true);
+  /* le menu s'ouvre par-dessus le calendrier ; choisir un lien du menu ferme le calendrier */
+  const overlayMenu = document.getElementById('menuOverlay');
+  if(overlayMenu) overlayMenu.addEventListener('click', e => { if(e.target.closest('a[href]') && !cal.hidden) fermerCal(true); }, true);
   addEventListener('resize', () => { if(!cal.hidden){ hauteurNav(); rendreCal(); ajusterRangs(); } });
 
   fetch('agenda.json?v=' + Date.now(), {cache:'no-store'})
