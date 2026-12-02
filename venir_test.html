@@ -524,7 +524,9 @@ section{padding:110px 28px;max-width:1500px;margin:0 auto}
 .ag-jour,.ag-mois{font-size:calc(var(--ag-num) * .26);letter-spacing:.08em}
 .ag-num{font-size:var(--ag-num);letter-spacing:.01em;margin:4px 0 2px}
 /* étiquette dorée : premier plan, sans fusion */
-.ag-quand{position:absolute;right:12px;bottom:12px;z-index:3;background:var(--or);color:#fff;
+/* premier plan détouré (PNG transparent, même cadrage que la photo) : passe devant le rectangle de la date */
+.ag-visuel img.ag-detour{z-index:3;pointer-events:none}
+.ag-quand{position:absolute;right:12px;bottom:12px;z-index:4;background:var(--or);color:#fff;
   font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border-radius:2px}
 .ag-type{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
 .ag-type i{flex:none;width:10px;height:10px;border-radius:2px}
@@ -1390,7 +1392,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   const suiv = document.getElementById('agSuiv');
   const barre = document.getElementById('agProgres');
   const LIMITE = 6;
-  const STYLE_DEFAUT = { fond:'rectangle', texte:'blanc', couleur:'#0C111C' };
+  const STYLE_DEFAUT = { fond:'rectangle', texte:'blanc', couleur:'#0C111C', devant:false };
   const FONDS = ['rectangle','difference','aucun'], TEXTES = ['blanc','fonce','dore'];
   /* anciens réglages (rectangle foncé / doré / blanc) → rectangle + couleur */
   const ANCIENS = { fonce:'#0C111C', dore:'#BD891E', blanc:'#FFFFFF' };
@@ -1422,6 +1424,11 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     piste.innerHTML = '<p class="ag-vide">Les prochaines dates arrivent très bientôt. En attendant, suivez-nous sur <a href="https://www.instagram.com/eglise_j33/" target="_blank" rel="noopener">Instagram</a> ou <a href="#venue">écrivez-nous</a>.</p>';
   }
 
+  /* version ajoutée aux images (date du dernier enregistrement de l'admin) : un nom Agenda_N réutilisé
+     après une suppression ne ressort pas l'ancienne photo du cache du navigateur */
+  let version = '';
+  const avecVersion = u => u && version ? u + (u.includes('?') ? '&' : '?') + 'v=' + version : u;
+  let detours = {};
   function carte(ev, types, lieux){
     const t = types[ev.type] || { nom:'Rendez-vous', image:'' };
     const l = lieux[ev.lieu] || null;
@@ -1431,8 +1438,9 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     const h1 = heure(ev.debut), h2 = heure(ev.fin);
     const horaire = h1 ? (h2 ? h1 + ' <span class="sep">//</span> ' + h2 : h1) : '';
     const quand = ev.date === aujourdhui ? 'Aujourd\'hui' : ev.date === demain ? 'Demain' : '';
-    const img = ev.image || t.image || '';
-    const repli = ev.image && t.image && t.image !== ev.image ? t.image : '';
+    const photo = ev.image || t.image || '';
+    const img = avecVersion(photo);
+    const repli = ev.image && t.image && t.image !== ev.image ? avecVersion(t.image) : '';
     const st = styleDate(ev, t);
     const libelle = JOURS_LONGS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS_LONGS[d.getMonth()] + ' — ' + titre;
     const adresse = l && l.adresse ? '<a class="ag-adresse" href="https://www.google.com/maps/search/?api=1&amp;query=' +
@@ -1440,6 +1448,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     return '<article class="ag-carte" role="listitem" aria-label="' + esc(libelle) + '">' +
       '<div class="ag-visuel' + (st.fond === 'difference' ? ' voile' : '') + '">' +
         (img ? '<img src="' + esc(img) + '" data-replis="' + esc(repli) + '" alt="" loading="lazy" decoding="async">' : '') +
+        (st.devant === true && photo && detours[photo] ? '<img class="ag-detour" src="' + esc(avecVersion(detours[photo])) + '" alt="" loading="lazy" decoding="async">' : '') +
         '<div class="ag-date f-' + st.fond + ' t-' + st.texte + '"' + (st.fond === 'rectangle' ? ' style="background:' + st.couleur + '"' : '') + ' aria-hidden="true"><span class="ag-jour">' + JOURS[d.getDay()] + '</span>' +
           '<span class="ag-num">' + d.getDate() + '</span><span class="ag-mois">' + MOIS[d.getMonth()] + '</span></div>' +
         (quand ? '<span class="ag-quand">' + quand + '</span>' : '') +
@@ -1498,6 +1507,8 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
         .slice(0, LIMITE);
       if(!evs.length){ vide(); return; }
       piste.setAttribute('role', 'list');
+      version = String(d.maj || '').replace(/\D/g, '').slice(0, 14);
+      detours = d.detours && typeof d.detours === 'object' ? d.detours : {};
       piste.innerHTML = evs.map(ev => carte(ev, types, lieux)).join('');
       majDefilement();
       if(document.fonts && document.fonts.ready) document.fonts.ready.then(majDefilement);
