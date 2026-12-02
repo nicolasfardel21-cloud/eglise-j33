@@ -524,7 +524,9 @@ section{padding:110px 28px;max-width:1500px;margin:0 auto}
 .ag-jour,.ag-mois{font-size:calc(var(--ag-num) * .26);letter-spacing:.08em}
 .ag-num{font-size:var(--ag-num);letter-spacing:.01em;margin:4px 0 2px}
 /* étiquette dorée : premier plan, sans fusion */
-.ag-quand{position:absolute;right:12px;bottom:12px;z-index:3;background:var(--or);color:#fff;
+/* premier plan détouré (PNG transparent, même cadrage que la photo) : passe devant le rectangle de la date */
+.ag-visuel img.ag-detour{z-index:3;pointer-events:none}
+.ag-quand{position:absolute;right:12px;bottom:12px;z-index:4;background:var(--or);color:#fff;
   font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border-radius:2px}
 .ag-type{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--or)}
 .ag-type i{flex:none;width:10px;height:10px;border-radius:2px}
@@ -545,7 +547,16 @@ section{padding:110px 28px;max-width:1500px;margin:0 auto}
 .ag-fleches button{background:none;border:0;cursor:pointer;font-family:'Archivo',sans-serif;color:var(--encre);transition:color .25s,opacity .25s}
 .ag-fleches button:hover{color:var(--or)}
 .ag-fleches button[disabled]{opacity:.25;pointer-events:none}
-.agenda.sans-defilement .ag-bas{display:none}
+.agenda.sans-defilement .ag-progres,.agenda.sans-defilement .ag-fleches{display:none}
+/* flèches dessinées (même taille des deux côtés, quelle que soit la police) */
+.ag-fl{width:22px;height:11px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ag-fleches .lien-paren{display:inline-flex;align-items:center;line-height:1}
+/* écrans tactiles : pas de couleur de survol qui « reste » après un appui */
+@media(hover:none){.ag-fleches button:hover,.cal-nav button:hover{color:var(--encre)}}
+/* « ( Tout voir ) » : même style discret que « ( Cliquer ) » de la page À propos */
+.ag-tout{flex:none;background:none;border:0;padding:6px 0;cursor:pointer;font-family:'Archivo',sans-serif;font-size:.69rem;font-weight:500;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--or);opacity:.75;transition:opacity .25s}
+.ag-tout:hover,.ag-tout:focus-visible{opacity:1}
 .ag-vide{font-size:1.05rem;color:var(--gris);max-width:46ch}
 .ag-vide a{color:var(--or);text-decoration:underline;text-underline-offset:2px}
 .ag-vide a:hover{color:var(--encre)}
@@ -554,6 +565,107 @@ section{padding:110px 28px;max-width:1500px;margin:0 auto}
   .ag-piste{gap:14px}
 }
 @media(prefers-reduced-motion: reduce){.ag-piste{scroll-behavior:auto}.ag-visuel img{transition:none}}
+
+/* ---------- calendrier du mois (fond clair, bandeau du menu toujours visible au-dessus) ---------- */
+body.cal-ouvert{overflow:hidden}
+body.cal-ouvert nav{background:#fff !important;box-shadow:0 1px 0 var(--ligne-l)}
+/* le dégradé du bandeau n'est plus masqué : sur le fond blanc il est invisible, et rien ne « revient » à la fermeture */
+body.page-venir.cal-ouvert nav .marque{color:var(--encre) !important}
+body.page-venir.cal-ouvert .burger span{background:var(--encre) !important}
+/* menu ouvert par-dessus le calendrier : le bandeau reprend l'aspect du menu */
+body.cal-ouvert.menu-ouvert nav{background:transparent !important;box-shadow:none}
+body.page-venir.cal-ouvert.menu-ouvert nav .marque{color:var(--creme) !important}
+body.page-venir.cal-ouvert.menu-ouvert .burger span{background:var(--creme) !important}
+.cal{position:fixed;left:0;right:0;bottom:0;top:0;z-index:90;   /* part du haut de l'écran, sous le bandeau : aucun interstice */
+  background:#fff;overflow-y:auto;overscroll-behavior:contain;
+  opacity:0;transition:opacity .35s ease}
+.cal.vu{opacity:1}
+/* fermeture : simple fondu, sans mouvement */
+.cal{transition:opacity .35s ease}
+.cal.sort{opacity:0}
+.cal[hidden]{display:none}
+.cal-int{position:relative;max-width:1500px;margin:0 auto;padding:calc(var(--cal-haut,62px) + 22px) 44px 24px}
+/* écrans d'ordinateur peu hauts : en-tête plus compact */
+@media(min-width:900px) and (max-height:820px){
+  .cal-int{padding-top:calc(var(--cal-haut,62px) + 14px)}
+  .cal-tete{margin-bottom:12px}
+  .cal-tete .eyebrow{margin-bottom:4px}
+  .cal-titre{font-size:calc((clamp(2rem,6.2vh,3.6rem)) * var(--zc))}
+  .cal-fermer{top:calc(var(--cal-haut,62px) + 14px)}
+}
+.cal-fermer{position:absolute;right:40px;top:calc(var(--cal-haut,62px) + 26px);z-index:2;background:none;border:0;cursor:pointer;font-size:1.6rem;line-height:1;color:var(--encre);padding:6px;transition:color .25s}
+.cal-fermer:hover{color:var(--or)}
+.cal-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:22px}
+.cal-tete .eyebrow{margin-bottom:8px}
+.cal-titre{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;line-height:1;font-size:calc((clamp(2.4rem,4.6vw,3.6rem)) * var(--zc))}
+.cal-titre span{color:var(--or)}
+.cal-nav{display:flex;gap:14px}
+.cal-nav button{background:none;border:0;cursor:pointer;font-family:'Archivo',sans-serif;color:var(--encre)}
+.cal-nav button[disabled]{opacity:.25;pointer-events:none}
+/* --- ordinateur : tableau, semaines à hauteur fixe (une 5e/6e semaine s'ajoute dessous) --- */
+.cal-mobile{display:none}
+.cal-jours,.cal-grille{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cal-jours{margin-bottom:8px}
+.cal-jours span{font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);padding-left:4px}
+.cal-grille{grid-auto-rows:var(--cal-rang,118px)}   /* hauteur calculée en JS : 6 semaines tiennent toujours dans l'écran */
+.cal-case{position:relative;border-top:1px solid var(--ligne);padding-top:22px;min-width:0}
+.cal-num{position:absolute;left:4px;top:4px;font-size:.82rem;font-weight:400;letter-spacing:.04em}
+.cal-case.hors .cal-num,.cal-case.passe .cal-num{color:rgba(16,22,34,.24)}
+.cal-case.auj{border-top:2px solid var(--or)} .cal-case.auj .cal-num{color:var(--or);font-weight:600}
+.cal-vg{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-left:5px solid var(--c,#0C111C);border-radius:3px;overflow:hidden;
+  background:#EDEAE2;cursor:pointer;text-align:left;font:inherit;color:#F3EFE4}
+.cal-vg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.cal-vg:hover img{transform:scale(1.06)}
+.cal-vg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(12,17,28,.85))}
+.cal-vg:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.cal-vt,.cal-vh{position:absolute;left:9px;right:6px;z-index:1}
+.cal-vt{bottom:19px;padding-top:.3em;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:.92rem;letter-spacing:.03em;line-height:1.1;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* padding-top : les accents des capitales ne sont pas rognés */
+.cal-vh{bottom:6px;font-size:.66rem;font-weight:500;letter-spacing:.14em;color:rgba(243,239,228,.78)}
+.cal-case.passe .cal-vg{opacity:.5}
+/* cases basses (petits écrans d'ordinateur) : texte de vignette plus compact */
+.cal.compact .cal-case{padding-top:19px}
+.cal.compact .cal-num{top:2px}
+.cal.compact .cal-vt{bottom:16px;font-size:.78rem;line-height:1}
+.cal.compact .cal-vh{bottom:5px;font-size:.58rem;line-height:1}
+.cal.compact .cal-plus{top:23px;font-size:.64rem;padding:2px 6px}
+.cal-plus{position:absolute;right:6px;top:27px;z-index:2;background:var(--or);color:#fff;border:0;cursor:pointer;font:700 .7rem 'Archivo',sans-serif;padding:3px 7px;border-radius:2px}
+.cal-vg.arrive{animation:calArrive .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes calArrive{from{opacity:0;transform:translateY(10px) scale(.96)}}
+/* --- rendez-vous du jour choisi, sous le tableau (comme sur mobile) --- */
+.cal-jourpc{scroll-margin-top:calc(var(--cal-haut,62px) + 16px)}
+.cal-jourpc:empty{display:none}
+.cal-case.sel .cal-vg{box-shadow:0 0 0 3px var(--or)}
+.cal-case.sel .cal-num{color:var(--or);font-weight:600}
+.cal-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,280px));gap:24px 18px}
+.cal-cartes .ag-carte{flex:none;width:auto}
+/* --- mobile / tablette : mini-calendrier à pastilles + vignettes du jour choisi --- */
+@media(max-width:899px){
+  .cal-int{padding:calc(var(--cal-haut,62px) + 20px) 20px 40px}
+  .cal-fermer{right:14px;top:calc(var(--cal-haut,62px) + 16px)}
+  .cal-tete{flex-direction:column;align-items:stretch;margin-bottom:16px}
+  .cal-nav{justify-content:space-between}
+  .cal-bureau{display:none}
+  .cal-mobile{display:block}
+}
+.cal-mjours,.cal-mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.cal-mjours{font-size:.62rem;letter-spacing:.1em;color:var(--gris);margin-bottom:6px}
+.cal-mini{grid-auto-rows:48px;row-gap:2px}
+.cal-m{display:flex;flex-direction:column;align-items:center;gap:4px;padding:3px 0 0;background:none;border:0;cursor:pointer;font:inherit;color:var(--encre)}
+.cal-m b{font-weight:400;font-size:.95rem;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;transition:background .2s,color .2s}
+.cal-m.hors b,.cal-m.passe b{color:rgba(16,22,34,.24)}
+.cal-m.auj b{box-shadow:inset 0 0 0 1.5px var(--or);color:var(--or)}
+.cal-m.sel b{background:var(--or);color:#fff;box-shadow:none}
+.cal-m[disabled]{cursor:default}
+.cal-pts{display:flex;align-items:center;gap:3px;height:6px} .cal-pts i{width:6px;height:6px;border-radius:50%}
+.cal-pts em{font-style:normal;font-size:.58rem;font-weight:700;line-height:1;color:var(--or)}
+.cal-sep{border-top:1px solid var(--ligne);margin:16px 0 18px}
+.cal-mtitre{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:calc((1.35rem) * var(--zc));margin:8px 0 14px}
+.cal-mobile .cal-cartes{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+.cal-mobile .ag-titre{font-size:calc((1.05rem) * var(--zc))}
+.cal-mobile .ag-visuel{--ag-num:calc((2.6rem) * var(--zc))}
+.cal-rien{color:var(--gris);font-size:.95rem}
+@media(prefers-reduced-motion: reduce){.cal{transition:none}.cal-vg.arrive{animation:none}}
 
 /* formulaire "dites-nous que vous venez" */
 .form-venue{border:1px solid var(--encre);padding:38px 34px;margin-top:34px;background:var(--fond)}
@@ -816,10 +928,11 @@ window.tailleDeclaree = function(el){
           <p class="ag-vide">Chargement des prochaines dates…</p>
         </div>
         <div class="ag-bas">
+          <button type="button" class="ag-tout" id="agMoisBtn" hidden aria-haspopup="dialog" data-j33-clic="clic/venir/agenda-mois">( Tout voir )</button>
           <div class="ag-progres" aria-hidden="true"><span id="agProgres"></span></div>
           <div class="ag-fleches">
-            <button type="button" class="lien-paren" id="agPrec" aria-label="Dates précédentes">←</button>
-            <button type="button" class="lien-paren" id="agSuiv" aria-label="Dates suivantes" data-j33-clic="clic/venir/agenda-suivant">→</button>
+            <button type="button" class="lien-paren" id="agPrec" aria-label="Dates précédentes"><svg class="ag-fl" viewBox="0 0 26 12" aria-hidden="true"><path d="M25 6H2M7 1L2 6l5 5"/></svg></button>
+            <button type="button" class="lien-paren" id="agSuiv" aria-label="Dates suivantes" data-j33-clic="clic/venir/agenda-suivant"><svg class="ag-fl" viewBox="0 0 26 12" aria-hidden="true"><path d="M1 6h23M19 1l5 5-5 5"/></svg></button>
           </div>
         </div>
       </div>
@@ -917,6 +1030,22 @@ window.tailleDeclaree = function(el){
 </div>
 
 
+<!-- calendrier du mois : ouvert par « Voir tout le mois », construit par le script de l'agenda -->
+<div class="cal" id="cal" hidden role="dialog" aria-modal="true" aria-labelledby="calTitre" data-lenis-prevent>
+  <div class="cal-int">
+    <button type="button" class="cal-fermer" id="calFermer" aria-label="Fermer le calendrier">✕</button>
+    <div class="cal-tete">
+      <div><span class="eyebrow">Agenda</span><h2 class="cal-titre" id="calTitre"></h2></div>
+      <div class="cal-nav">
+        <button type="button" class="lien-paren" id="calPrec"></button>
+        <button type="button" class="lien-paren" id="calSuiv"></button>
+      </div>
+    </div>
+    <div class="cal-bureau" id="calBureau"></div>
+    <div class="cal-mobile" id="calMobile"></div>
+  </div>
+</div>
+
 <footer>
   <div class="footer-colonnes">
     <div>
@@ -1004,7 +1133,7 @@ function basculerMenu(){
   const ouvert = document.body.classList.toggle('menu-ouvert');
   document.getElementById('btnBurger').setAttribute('aria-expanded', ouvert);
   document.getElementById('menuOverlay').setAttribute('aria-hidden', !ouvert);
-  if(lenis){ ouvert ? lenis.stop() : lenis.start(); }
+  if(lenis){ ouvert ? lenis.stop() : (document.body.classList.contains('cal-ouvert') ? lenis.stop() : lenis.start()); }
   clearTimeout(_minuterieMenuPret);
   document.body.classList.remove('menu-pret');
   if(ouvert){
@@ -1390,7 +1519,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   const suiv = document.getElementById('agSuiv');
   const barre = document.getElementById('agProgres');
   const LIMITE = 6;
-  const STYLE_DEFAUT = { fond:'rectangle', texte:'blanc', couleur:'#0C111C' };
+  const STYLE_DEFAUT = { fond:'rectangle', texte:'blanc', couleur:'#0C111C', devant:false };
   const FONDS = ['rectangle','difference','aucun'], TEXTES = ['blanc','fonce','dore'];
   /* anciens réglages (rectangle foncé / doré / blanc) → rectangle + couleur */
   const ANCIENS = { fonce:'#0C111C', dore:'#BD891E', blanc:'#FFFFFF' };
@@ -1426,6 +1555,9 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
      après une suppression ne ressort pas l'ancienne photo du cache du navigateur */
   let version = '';
   const avecVersion = u => u && version ? u + (u.includes('?') ? '&' : '?') + 'v=' + version : u;
+  let detours = {}, cadrages = {};
+  /* point de cadrage réglé dans l'admin (photothèque) : centre par défaut */
+  const cadre = p => { const c = p && cadrages[p]; return c && isFinite(c.x) && isFinite(c.y) ? (+c.x) + '% ' + (+c.y) + '%' : '50% 50%'; };
   function carte(ev, types, lieux){
     const t = types[ev.type] || { nom:'Rendez-vous', image:'' };
     const l = lieux[ev.lieu] || null;
@@ -1435,15 +1567,17 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     const h1 = heure(ev.debut), h2 = heure(ev.fin);
     const horaire = h1 ? (h2 ? h1 + ' <span class="sep">//</span> ' + h2 : h1) : '';
     const quand = ev.date === aujourdhui ? 'Aujourd\'hui' : ev.date === demain ? 'Demain' : '';
-    const img = avecVersion(ev.image || t.image || '');
+    const photo = ev.image || t.image || '';
+    const img = avecVersion(photo);
     const repli = ev.image && t.image && t.image !== ev.image ? avecVersion(t.image) : '';
     const st = styleDate(ev, t);
     const libelle = JOURS_LONGS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS_LONGS[d.getMonth()] + ' — ' + titre;
     const adresse = l && l.adresse ? '<a class="ag-adresse" href="https://www.google.com/maps/search/?api=1&amp;query=' +
       encodeURIComponent(l.adresse) + '" target="_blank" rel="noopener">' + esc(l.adresse) + '</a>' : '';
-    return '<article class="ag-carte" role="listitem" aria-label="' + esc(libelle) + '">' +
+    return '<article class="ag-carte" role="listitem" data-id="' + esc(ev.id) + '" aria-label="' + esc(libelle) + '">' +
       '<div class="ag-visuel' + (st.fond === 'difference' ? ' voile' : '') + '">' +
-        (img ? '<img src="' + esc(img) + '" data-replis="' + esc(repli) + '" alt="" loading="lazy" decoding="async">' : '') +
+        (img ? '<img src="' + esc(img) + '" data-replis="' + esc(repli) + '" style="object-position:' + cadre(photo) + '" alt="" loading="lazy" decoding="async">' : '') +
+        (st.devant === true && photo && detours[photo] ? '<img class="ag-detour" src="' + esc(avecVersion(detours[photo])) + '" style="object-position:' + cadre(photo) + '" alt="" loading="lazy" decoding="async">' : '') +
         '<div class="ag-date f-' + st.fond + ' t-' + st.texte + '"' + (st.fond === 'rectangle' ? ' style="background:' + st.couleur + '"' : '') + ' aria-hidden="true"><span class="ag-jour">' + JOURS[d.getDay()] + '</span>' +
           '<span class="ag-num">' + d.getDate() + '</span><span class="ag-mois">' + MOIS[d.getMonth()] + '</span></div>' +
         (quand ? '<span class="ag-quand">' + quand + '</span>' : '') +
@@ -1457,14 +1591,15 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   }
 
   /* image absente : on tente l'image du type, sinon on garde le fond dégradé */
-  piste.addEventListener('error', e => {
+  const surErreurImage = e => {
     const img = e.target;
     if(!(img instanceof HTMLImageElement)) return;
     const suite = (img.dataset.replis || '').split('|').filter(Boolean);
     const r = suite.shift();
     img.dataset.replis = suite.join('|');
     if(r) img.src = r; else img.remove();
-  }, true);
+  };
+  piste.addEventListener('error', surErreurImage, true);
 
   function majDefilement(){
     const max = piste.scrollWidth - piste.clientWidth;
@@ -1488,6 +1623,198 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   piste.addEventListener('scroll', () => { if(!tick){ tick = true; requestAnimationFrame(() => { tick = false; majDefilement(); }); } }, {passive:true});
   addEventListener('resize', majDefilement);
 
+  /* ================= calendrier du mois =================
+     Ordinateur (≥ 900 px) : tableau lundi → dimanche, semaines à hauteur fixe ; 1re vignette du jour + « +n ».
+     Mobile : mini-calendrier à pastilles (couleur du type) + vignettes du jour choisi.
+     Le bandeau du menu reste visible : le calendrier s'ouvre sous lui. */
+  const cal = document.getElementById('cal');
+  const btnMois = document.getElementById('agMoisBtn');
+  const nav = document.querySelector('nav');
+  const JOURS_SEM = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+  const MOIS_ABR = ['Janv.','Févr.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
+  let tous = [], typesC = {}, lieuxC = {}, moisVu = null, moisMin = null, moisMax = null, jourSel = null, retourFocus = null;
+  const cleMois = (a, m) => a * 12 + m;
+  const parJour = {};
+  function indexer(){
+    Object.keys(parJour).forEach(k => delete parJour[k]);
+    tous.forEach(ev => { (parJour[ev.date] = parJour[ev.date] || []).push(ev); });
+  }
+  function infosEv(ev){
+    const t = typesC[ev.type] || { nom:'Rendez-vous', image:'' };
+    const photo = ev.image || t.image || '';
+    return { t, photo, st: styleDate(ev, t), titre: (ev.titre || '').trim() || t.nom };
+  }
+  function vignetteCase(ev, i){
+    const { photo, st, titre } = infosEv(ev);
+    return '<button type="button" class="cal-vg arrive" data-jour="' + ev.date + '" data-id="' + esc(ev.id) + '" style="--c:' + st.couleur + ';animation-delay:' + (i * 25) + 'ms"' +
+      ' aria-label="' + esc(titre + ', ' + (heure(ev.debut) || '')) + '">' +
+      (photo ? '<img src="' + esc(avecVersion(photo)) + '" style="object-position:' + cadre(photo) + '" alt="" loading="lazy" decoding="async">' : '') +
+      '<span class="cal-vt">' + esc(titre) + '</span><span class="cal-vh">' + esc(heure(ev.debut)) + '</span></button>';
+  }
+  function joursDuMois(a, m){
+    const premier = new Date(a, m, 1, 12);
+    const decal = (premier.getDay() + 6) % 7;               /* lundi = 0 */
+    const debut = new Date(a, m, 1 - decal, 12);
+    const fin = new Date(a, m + 1, 0, 12);
+    const nb = Math.ceil((decal + fin.getDate()) / 7) * 7;   /* 4, 5 ou 6 semaines */
+    const res = [];
+    for(let i = 0; i < nb; i++){ const d = new Date(debut); d.setDate(debut.getDate() + i); res.push(d); }
+    return res;
+  }
+  function rendreCal(){
+    const a = Math.floor(moisVu / 12), m = moisVu % 12;
+    document.getElementById('calTitre').innerHTML = esc(MOIS_LONGS[m]) + ' <span>' + a + '</span>';
+    const pm = moisVu - 1, sm = moisVu + 1;
+    const bp = document.getElementById('calPrec'), bs = document.getElementById('calSuiv');
+    const petit = window.matchMedia('(max-width:899px)').matches;
+    const nomMois = k => petit ? MOIS_ABR[k % 12] : MOIS_LONGS[k % 12].replace(/^./, c => c.toUpperCase());
+    bp.textContent = '← ' + nomMois(pm); bs.textContent = nomMois(sm) + ' →';
+    bp.disabled = pm < moisMin; bs.disabled = sm > moisMax;
+    const jours = joursDuMois(a, m);
+    /* ordinateur */
+    let h = '<div class="cal-jours">' + JOURS_SEM.map(j => '<span>' + j + '</span>').join('') + '</div><div class="cal-grille">';
+    let n = 0;
+    jours.forEach(d => {
+      const iso = isoLocal(d), dans = d.getMonth() === m, evs = dans ? (parJour[iso] || []) : [];
+      const cls = 'cal-case' + (dans ? '' : ' hors') + (dans && iso < aujourdhui ? ' passe' : '') + (iso === aujourdhui ? ' auj' : '') + (iso === jourPc ? ' sel' : '');
+      h += '<div class="' + cls + '" data-jour="' + iso + '"><span class="cal-num">' + d.getDate() + '</span>' +
+        (evs.length ? vignetteCase(evs[0], n++) + (evs.length > 1 ? '<button type="button" class="cal-plus" data-jour="' + iso + '" aria-label="' + (evs.length - 1) + ' autre(s) rendez-vous ce jour">+' + (evs.length - 1) + '</button>' : '') : '') +
+        '</div>';
+    });
+    document.getElementById('calBureau').innerHTML = h + '</div><div class="cal-jourpc" id="calJourPc">' + blocJour(jourPc) + '</div>';
+    /* mobile */
+    if(!jourSel || jourSel.slice(0, 7) !== isoLocal(new Date(a, m, 1, 12)).slice(0, 7)){
+      const duMois = Object.keys(parJour).filter(k => k.slice(0, 7) === isoLocal(new Date(a, m, 1, 12)).slice(0, 7)).sort();
+      jourSel = (parJour[aujourdhui] && aujourdhui.slice(0, 7) === (duMois[0] || '').slice(0, 7)) ? aujourdhui
+        : (duMois.find(k => k >= aujourdhui) || duMois[0] || null);
+    }
+    let mh = '<div class="cal-mjours">' + 'LMMJVSD'.split('').map(j => '<span>' + j + '</span>').join('') + '</div><div class="cal-mini">';
+    jours.forEach(d => {
+      const iso = isoLocal(d), dans = d.getMonth() === m, evs = dans ? (parJour[iso] || []) : [];
+      const cls = 'cal-m' + (dans ? '' : ' hors') + (dans && iso < aujourdhui ? ' passe' : '') + (iso === aujourdhui ? ' auj' : '') + (iso === jourSel ? ' sel' : '');
+      mh += '<button type="button" class="' + cls + '" data-jour="' + iso + '"' + (evs.length ? '' : ' disabled') + ' aria-label="' + d.getDate() + ' ' + MOIS_LONGS[d.getMonth()] + (evs.length ? ', ' + evs.length + ' rendez-vous' : '') + '">' +
+        '<b>' + d.getDate() + '</b><span class="cal-pts">' + evs.slice(0, evs.length > 4 ? 3 : 4).map(ev => '<i style="background:' + infosEv(ev).st.couleur + '"></i>').join('') +
+        (evs.length > 4 ? '<em>+' + (evs.length - 3) + '</em>' : '') + '</span></button>';
+    });
+    mh += '</div><div class="cal-sep"></div>';
+    if(jourSel && parJour[jourSel]){
+      const d = new Date(jourSel + 'T12:00:00'), evs = parJour[jourSel];
+      mh += '<span class="eyebrow">' + evs.length + ' rendez-vous</span><div class="cal-mtitre">' + JOURS_LONGS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS_LONGS[d.getMonth()] + '</div>' +
+        '<div class="cal-cartes" role="list">' + evs.map(ev => carte(ev, typesC, lieuxC)).join('') + '</div>';
+    } else mh += '<p class="cal-rien">Aucun rendez-vous ce mois-ci pour l\'instant.</p>';
+    document.getElementById('calMobile').innerHTML = mh;
+  }
+  /* ordinateur : rendez-vous du jour choisi, affichés sous le tableau */
+  let jourPc = null;
+  function blocJour(iso){
+    const evs = iso && parJour[iso]; if(!evs || !evs.length) return '';
+    const d = new Date(iso + 'T12:00:00');
+    return '<div class="cal-sep"></div><span class="eyebrow">' + evs.length + ' rendez-vous</span>' +
+      '<div class="cal-mtitre">' + JOURS_LONGS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS_LONGS[d.getMonth()] + '</div>' +
+      '<div class="cal-cartes" role="list">' + evs.map(ev => carte(ev, typesC, lieuxC)).join('') + '</div>';
+  }
+  function choisirJourPc(iso){
+    jourPc = iso;
+    cal.querySelectorAll('.cal-case').forEach(c => c.classList.toggle('sel', c.dataset.jour === iso));
+    const bloc = document.getElementById('calJourPc');
+    bloc.innerHTML = blocJour(iso);
+    const cible = bloc.getBoundingClientRect().top - cal.getBoundingClientRect().top + cal.scrollTop - (parseFloat(getComputedStyle(cal).getPropertyValue('--cal-haut')) || 62) - 16;
+    cal.scrollTo({ top: cible, behavior: reduitMvt() ? 'auto' : 'smooth' });
+  }
+  function hauteurNav(){ cal.style.setProperty('--cal-haut', Math.ceil(nav ? nav.getBoundingClientRect().height : 62) + 'px'); }
+  /* les vignettes visibles dans la bande « volent » jusqu'à leur case (ordinateur) */
+  function envol(){
+    if(reduitMvt() || window.matchMedia('(max-width:899px)').matches) return;
+    const depart = {};
+    piste.querySelectorAll('.ag-carte').forEach(c => {
+      const r = c.querySelector('.ag-visuel').getBoundingClientRect();
+      if(r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight) depart[c.dataset.id] = r;
+    });
+    cal.querySelectorAll('.cal-vg').forEach(v => {
+      const r0 = depart[v.dataset.id]; if(!r0) return;
+      const r1 = v.getBoundingClientRect();
+      v.classList.remove('arrive');
+      v.style.transformOrigin = '0 0';
+      v.style.transition = 'none';
+      v.style.transform = 'translate(' + (r0.left - r1.left) + 'px,' + (r0.top - r1.top) + 'px) scale(' + (r0.width / r1.width) + ',' + (r0.height / r1.height) + ')';
+      v.style.zIndex = 5;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        v.style.transition = 'transform .75s cubic-bezier(.65,0,.25,1)';
+        v.style.transform = '';
+        setTimeout(() => { v.style.zIndex = ''; v.style.transition = ''; }, 800);
+      }));
+    });
+  }
+  const reduitMvt = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ordinateur : hauteur d'une semaine = place restante / 6 (même pour un mois de 4 ou 5 semaines,
+     pour que les premières semaines ne bougent pas d'un mois à l'autre) */
+  function ajusterRangs(){
+    if(cal.hidden || window.matchMedia('(max-width:899px)').matches) return;
+    const g = cal.querySelector('.cal-grille'); if(!g) return;
+    const haut = g.getBoundingClientRect().top - cal.getBoundingClientRect().top + cal.scrollTop;
+    const bas = parseFloat(getComputedStyle(cal.querySelector('.cal-int')).paddingBottom) || 24;
+    const ecart = parseFloat(getComputedStyle(g).rowGap) || 8;
+    const h = Math.floor((cal.clientHeight - haut - bas - ecart * 5) / 6);
+    cal.style.setProperty('--cal-rang', Math.max(72, Math.min(150, h)) + 'px');
+    cal.classList.toggle('compact', h < 96);
+  }
+  function ouvrirCal(){
+    if(fermeture){ clearTimeout(fermeture); fermeture = null; cal.classList.remove('sort'); }
+    if(document.body.classList.contains('menu-ouvert') && typeof basculerMenu === 'function') basculerMenu();
+    retourFocus = document.activeElement;
+    const now = new Date(), courant = cleMois(now.getFullYear(), now.getMonth());
+    const aVenir = tous.filter(ev => ev.date >= aujourdhui);
+    const premier = aVenir[0] ? new Date(aVenir[0].date + 'T12:00:00') : now;
+    const moisPremier = cleMois(premier.getFullYear(), premier.getMonth());
+    /* mois en cours, sauf s'il ne reste rien ce mois-ci : alors le mois du prochain rendez-vous */
+    moisVu = aVenir.some(ev => ev.date.slice(0, 7) === aujourdhui.slice(0, 7)) ? courant : moisPremier;
+    moisMin = Math.min(courant, moisVu);
+    const dernier = tous.length ? new Date(tous[tous.length - 1].date + 'T12:00:00') : now;
+    moisMax = Math.max(moisVu, cleMois(dernier.getFullYear(), dernier.getMonth()));
+    jourSel = jourPc = null;
+    hauteurNav();
+    rendreCal();
+    cal.hidden = false; cal.scrollTop = 0;
+    ajusterRangs();
+    document.body.classList.add('cal-ouvert');
+    if(typeof lenis !== 'undefined' && lenis) lenis.stop();
+    envol();
+    requestAnimationFrame(() => cal.classList.add('vu'));
+    document.getElementById('calFermer').focus({ preventScroll:true });
+  }
+  let fermeture = null;
+  function fermerCal(rapide){
+    if(cal.hidden || fermeture) return;
+    /* le bandeau reprend son aspect normal dès le début du fondu (ses couleurs ont leur propre transition) */
+    document.body.classList.remove('cal-ouvert');
+    const fin = () => {
+      fermeture = null;
+      cal.hidden = true; cal.classList.remove('vu', 'sort');
+      if(typeof lenis !== 'undefined' && lenis && !document.body.classList.contains('menu-ouvert')) lenis.start();
+    };
+    if(rapide === true || reduitMvt()) fin();
+    else { cal.classList.add('sort'); fermeture = setTimeout(fin, 350); }
+    if(retourFocus && retourFocus.focus) retourFocus.focus({ preventScroll:true });
+  }
+  btnMois.addEventListener('click', ouvrirCal);
+  document.getElementById('calFermer').addEventListener('click', () => fermerCal());
+  document.getElementById('calPrec').addEventListener('click', () => { if(moisVu > moisMin){ moisVu--; jourSel = jourPc = null; rendreCal(); ajusterRangs(); cal.scrollTop = 0; } });
+  document.getElementById('calSuiv').addEventListener('click', () => { if(moisVu < moisMax){ moisVu++; jourSel = jourPc = null; rendreCal(); ajusterRangs(); cal.scrollTop = 0; } });
+  cal.addEventListener('click', e => {
+    const b = e.target.closest('.cal-vg, .cal-plus'); if(b){ choisirJourPc(b.dataset.jour); return; }
+    const m = e.target.closest('.cal-m'); if(m && !m.disabled){ jourSel = m.dataset.jour; rendreCal(); }
+  });
+  cal.addEventListener('error', surErreurImage, true);
+  /* Échap : ferme d'abord le menu s'il est ouvert par-dessus, sinon le calendrier */
+  document.addEventListener('keydown', e => {
+    if(e.key !== 'Escape' || cal.hidden || document.body.classList.contains('menu-ouvert')) return;
+    fermerCal();
+  }, true);
+  /* le menu s'ouvre par-dessus le calendrier ; choisir un lien du menu ferme le calendrier */
+  const overlayMenu = document.getElementById('menuOverlay');
+  if(overlayMenu) overlayMenu.addEventListener('click', e => { if(e.target.closest('a[href]') && !cal.hidden) fermerCal(true); }, true);
+  addEventListener('resize', () => { if(!cal.hidden){ hauteurNav(); rendreCal(); ajusterRangs(); } });
+
   fetch('agenda.json?v=' + Date.now(), {cache:'no-store'})
     .then(r => r.ok ? r.json() : {})
     .catch(() => ({}))
@@ -1496,13 +1823,17 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
       const types = {}, lieux = {};
       (Array.isArray(d.types) ? d.types : []).forEach(t => { if(t && t.id) types[t.id] = t; });
       (Array.isArray(d.lieux) ? d.lieux : []).forEach(l => { if(l && l.id) lieux[l.id] = l; });
-      const evs = (Array.isArray(d.evenements) ? d.evenements : [])
-        .filter(ev => ev && /^\d{4}-\d{2}-\d{2}$/.test(ev.date || '') && ev.date >= aujourdhui)
-        .sort((a, b) => (a.date + (a.debut || '')).localeCompare(b.date + (b.debut || '')))
-        .slice(0, LIMITE);
+      tous = (Array.isArray(d.evenements) ? d.evenements : [])
+        .filter(ev => ev && /^\d{4}-\d{2}-\d{2}$/.test(ev.date || ''))
+        .sort((a, b) => (a.date + (a.debut || '')).localeCompare(b.date + (b.debut || '')));
+      typesC = types; lieuxC = lieux; indexer();
+      cadrages = d.cadrages && typeof d.cadrages === 'object' ? d.cadrages : {};
+      const evs = tous.filter(ev => ev.date >= aujourdhui).slice(0, LIMITE);
       if(!evs.length){ vide(); return; }
+      btnMois.hidden = false;
       piste.setAttribute('role', 'list');
       version = String(d.maj || '').replace(/\D/g, '').slice(0, 14);
+      detours = d.detours && typeof d.detours === 'object' ? d.detours : {};
       piste.innerHTML = evs.map(ev => carte(ev, types, lieux)).join('');
       majDefilement();
       if(document.fonts && document.fonts.ready) document.fonts.ready.then(majDefilement);
