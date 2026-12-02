@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-02T12:13:06.886Z",
+  "maj": "2026-12-02T12:13:19.630Z",
   "types": [
     {
       "id": "celebration",
@@ -150,7 +150,9 @@
       "lieu": "is-sur-tille",
       "note": "",
       "image": null,
-      "styleDate": null
+      "styleDate": {
+        "devant": true
+      }
     },
     {
       "id": "emx52uavifku",
