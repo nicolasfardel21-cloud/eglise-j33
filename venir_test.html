@@ -575,12 +575,9 @@ body.page-venir.cal-ouvert .burger span{background:var(--encre) !important}
 .cal{position:fixed;left:0;right:0;bottom:0;top:var(--cal-haut,62px);z-index:90;background:#fff;overflow-y:auto;overscroll-behavior:contain;
   opacity:0;transition:opacity .35s ease}
 .cal.vu{opacity:1}
-/* fermeture animée : le fond s'efface, seules les vignettes qui retournent dans la bande restent visibles */
-.cal{transition:opacity .35s ease,background-color .45s ease}
-.cal.ferme{background-color:rgba(255,255,255,0)}
-.cal.ferme .cal-tete,.cal.ferme .cal-fermer,.cal.ferme .cal-jours,.cal.ferme .cal-num,.cal.ferme .cal-plus,.cal.ferme .cal-mobile,
-.cal.ferme .cal-vg:not(.vole){opacity:0;transition:opacity .25s ease}
-.cal.ferme .cal-case{border-color:transparent;transition:border-color .25s ease}
+/* fermeture : simple sortie en fondu avec un léger glissement vers le bas */
+.cal{transition:opacity .3s ease,transform .3s ease}
+.cal.sort{opacity:0;transform:translateY(18px)}
 .cal[hidden]{display:none}
 .cal-int{position:relative;max-width:1500px;margin:0 auto;padding:22px 44px 48px}
 .cal-fermer{position:absolute;right:40px;top:26px;z-index:2;background:none;border:0;cursor:pointer;font-size:1.6rem;line-height:1;color:var(--encre);padding:6px;transition:color .25s}
@@ -1733,7 +1730,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   }
   const reduitMvt = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ouvrirCal(){
-    if(fermeture){ clearTimeout(fermeture); fermeture = null; cal.classList.remove('ferme'); cal.querySelectorAll('.cal-vg.vole').forEach(v => { v.classList.remove('vole'); v.style.transform = v.style.transition = v.style.zIndex = ''; }); }
+    if(fermeture){ clearTimeout(fermeture); fermeture = null; cal.classList.remove('sort'); }
     if(document.body.classList.contains('menu-ouvert') && typeof basculerMenu === 'function') basculerMenu();
     retourFocus = document.activeElement;
     const now = new Date(), courant = cleMois(now.getFullYear(), now.getMonth());
@@ -1755,43 +1752,18 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     requestAnimationFrame(() => cal.classList.add('vu'));
     document.getElementById('calFermer').focus({ preventScroll:true });
   }
-  /* emplacements des vignettes visibles dans la bande (sous le calendrier) */
-  function placesBande(){
-    const res = {};
-    piste.querySelectorAll('.ag-carte').forEach(c => {
-      const r = c.querySelector('.ag-visuel').getBoundingClientRect();
-      if(r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight) res[c.dataset.id] = r;
-    });
-    return res;
-  }
   let fermeture = null;
   function fermerCal(rapide){
     if(cal.hidden || fermeture) return;
     fermerDetail();
-    /* même effet qu'à l'ouverture, à l'envers : les vignettes retournent à leur place dans la bande */
-    const vols = [];
-    if(rapide !== true && !reduitMvt() && !window.matchMedia('(max-width:899px)').matches){
-      const places = placesBande();
-      cal.querySelectorAll('.cal-vg').forEach(v => {
-        const r0 = places[v.dataset.id]; if(!r0) return;
-        const r1 = v.getBoundingClientRect();
-        if(r1.bottom < 0 || r1.top > innerHeight) return;
-        v.classList.remove('arrive'); v.classList.add('vole');
-        v.style.transformOrigin = '0 0'; v.style.zIndex = 5;
-        v.style.transition = 'transform .7s cubic-bezier(.65,0,.25,1)';
-        v.style.transform = 'translate(' + (r0.left - r1.left) + 'px,' + (r0.top - r1.top) + 'px) scale(' + (r0.width / r1.width) + ',' + (r0.height / r1.height) + ')';
-        vols.push(v);
-      });
-    }
     const fin = () => {
       fermeture = null;
-      cal.hidden = true; cal.classList.remove('vu', 'ferme');
-      vols.forEach(v => { v.classList.remove('vole'); v.style.transform = v.style.transition = v.style.zIndex = v.style.transformOrigin = ''; });
+      cal.hidden = true; cal.classList.remove('vu', 'sort');
       document.body.classList.remove('cal-ouvert');
       if(typeof lenis !== 'undefined' && lenis && !document.body.classList.contains('menu-ouvert')) lenis.start();
     };
-    if(vols.length){ cal.classList.add('ferme'); fermeture = setTimeout(fin, 720); }
-    else { cal.classList.remove('vu'); fermeture = setTimeout(fin, reduitMvt() || rapide === true ? 0 : 300); }
+    if(rapide === true || reduitMvt()) fin();
+    else { cal.classList.add('sort'); fermeture = setTimeout(fin, 300); }
     if(retourFocus && retourFocus.focus) retourFocus.focus({ preventScroll:true });
   }
   btnMois.addEventListener('click', ouvrirCal);
