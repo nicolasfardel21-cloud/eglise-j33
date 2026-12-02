@@ -505,10 +505,12 @@ section{padding:110px 28px;max-width:1500px;margin:0 auto}
 .ag-piste::-webkit-scrollbar{display:none}
 .ag-piste:focus-visible{box-shadow:0 0 0 2px var(--or)}
 .ag-carte{flex:0 0 clamp(200px,44%,270px);scroll-snap-align:start;min-width:0}
-.ag-visuel{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;
+.ag-visuel{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;isolation:isolate;
   background:radial-gradient(circle at 30% 20%, var(--bleu-pale), transparent 65%),radial-gradient(circle at 75% 80%, rgba(var(--or-rgb),.18), transparent 55%),#EDEAE2}
-.ag-visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.ag-carte:hover .ag-visuel img{transform:scale(1.05)}
+.ag-visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);
+  /* calque permanent : sans lui, la photo est réintégrée à la page en fin d'animation et « saute » d'un sous-pixel */
+  transform:translateZ(0) scale(1);will-change:transform;backface-visibility:hidden}
+.ag-carte:hover .ag-visuel img{transform:translateZ(0) scale(1.05)}
 /* date sur la photo : réglée dans agenda-admin.html (par type, ou pour une date)
    f-rectangle = rectangle plein dans l'angle, couleur du type (style en ligne) ; f-difference = fusion charte J33
    (avec voile discret pour la lisibilité) ; f-aucun = texte seul. t-blanc / t-fonce / t-dore = couleur du texte.
@@ -614,8 +616,9 @@ body.page-venir.cal-ouvert.menu-ouvert .burger span{background:var(--creme) !imp
 .cal-case.auj{border-top:2px solid var(--or)} .cal-case.auj .cal-num{color:var(--or);font-weight:600}
 .cal-vg{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-left:5px solid var(--c,#0C111C);border-radius:3px;overflow:hidden;
   background:#EDEAE2;cursor:pointer;text-align:left;font:inherit;color:#F3EFE4}
-.cal-vg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.cal-vg:hover img{transform:scale(1.06)}
+.cal-vg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1);
+  transform:translateZ(0) scale(1);will-change:transform;backface-visibility:hidden}
+.cal-vg:hover img{transform:translateZ(0) scale(1.06)}
 .cal-vg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(12,17,28,.85))}
 .cal-vg:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .cal-vt,.cal-vh{position:absolute;left:9px;right:6px;z-index:1}
