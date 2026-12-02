@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-01T20:57:26.419Z",
+  "maj": "2026-12-02T12:09:42.209Z",
   "types": [
     {
       "id": "celebration",
@@ -11,7 +11,8 @@
       "styleDate": {
         "fond": "rectangle",
         "texte": "blanc",
-        "couleur": "#BD891E"
+        "couleur": "#BD891E",
+        "devant": false
       }
     },
     {
@@ -24,7 +25,8 @@
       "styleDate": {
         "fond": "rectangle",
         "texte": "blanc",
-        "couleur": "#561C29"
+        "couleur": "#561C29",
+        "devant": false
       }
     },
     {
@@ -37,7 +39,8 @@
       "styleDate": {
         "fond": "rectangle",
         "texte": "blanc",
-        "couleur": "#38432A"
+        "couleur": "#38432A",
+        "devant": false
       }
     },
     {
@@ -50,7 +53,8 @@
       "styleDate": {
         "fond": "rectangle",
         "texte": "blanc",
-        "couleur": "#38432A"
+        "couleur": "#38432A",
+        "devant": false
       }
     },
     {
@@ -63,7 +67,8 @@
       "styleDate": {
         "fond": "rectangle",
         "texte": "blanc",
-        "couleur": "#82381F"
+        "couleur": "#82381F",
+        "devant": false
       }
     },
     {
@@ -76,7 +81,8 @@
       "styleDate": {
         "fond": "rectangle",
         "texte": "blanc",
-        "couleur": "#0C111C"
+        "couleur": "#0C111C",
+        "devant": false
       }
     }
   ],
@@ -129,6 +135,7 @@
       "code": "#FFFFFF"
     }
   ],
+  "detours": {},
   "evenements": [
     {
       "id": "emx4u6ajl0",
