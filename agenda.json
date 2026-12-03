@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-03T18:49:36.543Z",
+  "maj": "2026-12-03T18:51:22.732Z",
   "types": [
     {
       "id": "celebration",
@@ -619,6 +619,102 @@
       "styleDate": {
         "devant": true
       }
+    },
+    {
+      "id": "emx7wuyng6ba",
+      "date": "2027-04-04",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7wuynguq4",
+      "date": "2027-05-02",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7wuyngjh0",
+      "date": "2027-06-06",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7wuyng2nt",
+      "date": "2027-07-04",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7wuyng156",
+      "date": "2027-08-01",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7wuyngw5u",
+      "date": "2027-09-05",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7wuyngzkw",
+      "date": "2027-10-03",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7wuyng9w7",
+      "date": "2027-11-07",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
     }
   ]
 }
