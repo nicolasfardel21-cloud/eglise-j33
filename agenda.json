@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-03T22:38:12.866Z",
+  "maj": "2026-12-03T22:44:35.668Z",
   "types": [
     {
       "id": "celebration",
@@ -48,12 +48,12 @@
       "nom": "Lecture de la Bible",
       "debut": "20:30",
       "fin": "21:30",
-      "image": "images/venir/Illustration_3.jpg",
+      "image": "images/venir/Agenda_17.jpg",
       "titreObligatoire": false,
       "styleDate": {
         "fond": "rectangle",
         "texte": "blanc",
-        "couleur": "#38432A",
+        "couleur": "#2B2E33",
         "devant": false
       }
     },
@@ -147,6 +147,11 @@
       "id": "blanc",
       "nom": "Blanc",
       "code": "#FFFFFF"
+    },
+    {
+      "id": "cmx856vo3hbe",
+      "nom": "Personnalisée",
+      "code": "#2B2E33"
     }
   ],
   "detours": {
