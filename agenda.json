@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-03T22:44:35.668Z",
+  "maj": "2026-12-03T22:45:20.906Z",
   "types": [
     {
       "id": "celebration",
@@ -109,6 +109,11 @@
     {
       "id": "gemeaux",
       "nom": "Gemeaux",
+      "adresse": ""
+    },
+    {
+      "id": "lmx857ukqxfp",
+      "nom": "Visio",
       "adresse": ""
     }
   ],
@@ -353,6 +358,18 @@
       "lieu": "gemeaux",
       "note": "",
       "image": "images/venir/Agenda_3.jpg",
+      "styleDate": null
+    },
+    {
+      "id": "emx857ukqf0k",
+      "date": "2026-12-17",
+      "type": "bible",
+      "titre": "",
+      "debut": "20:30",
+      "fin": "21:30",
+      "lieu": "lmx857ukqxfp",
+      "note": "",
+      "image": null,
       "styleDate": null
     },
     {
