@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-03T12:27:11.696Z",
+  "maj": "2026-12-03T12:28:11.448Z",
   "types": [
     {
       "id": "celebration",
@@ -251,6 +251,20 @@
       "styleDate": null
     },
     {
+      "id": "emx7j66godvg",
+      "date": "2027-01-09",
+      "type": "louange",
+      "titre": "",
+      "debut": "19:30",
+      "fin": "21:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": {
+        "devant": true
+      }
+    },
+    {
       "id": "emx7j4wcwnme",
       "date": "2027-01-17",
       "type": "celebration",
@@ -299,6 +313,20 @@
       "styleDate": null
     },
     {
+      "id": "emx7j66gou83",
+      "date": "2027-02-13",
+      "type": "louange",
+      "titre": "",
+      "debut": "19:30",
+      "fin": "21:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": {
+        "devant": true
+      }
+    },
+    {
       "id": "emx7j4wcw7he",
       "date": "2027-02-21",
       "type": "celebration",
@@ -333,6 +361,20 @@
       "note": "",
       "image": null,
       "styleDate": null
+    },
+    {
+      "id": "emx7j66goj8c",
+      "date": "2027-03-13",
+      "type": "louange",
+      "titre": "",
+      "debut": "19:30",
+      "fin": "21:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": {
+        "devant": true
+      }
     },
     {
       "id": "emx7j4wcw7lc",
