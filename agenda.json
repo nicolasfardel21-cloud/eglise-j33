@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-03T12:26:31.660Z",
+  "maj": "2026-12-03T12:27:11.696Z",
   "types": [
     {
       "id": "celebration",
@@ -237,6 +237,126 @@
       "styleDate": {
         "devant": true
       }
+    },
+    {
+      "id": "emx7j4wcwbpl",
+      "date": "2027-01-03",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7j4wcwnme",
+      "date": "2027-01-17",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7j4wcw279",
+      "date": "2027-01-24",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7j4wcwu2h",
+      "date": "2027-01-31",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7j4wcwaf3",
+      "date": "2027-02-07",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7j4wcw7he",
+      "date": "2027-02-21",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7j4wcwsxp",
+      "date": "2027-02-28",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7j4wcwl8i",
+      "date": "2027-03-07",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7j4wcw7lc",
+      "date": "2027-03-21",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
+    {
+      "id": "emx7j4wcwwzh",
+      "date": "2027-03-28",
+      "type": "celebration",
+      "titre": "",
+      "debut": "10:00",
+      "fin": "12:00",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
     }
   ]
 }
