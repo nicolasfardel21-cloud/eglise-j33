@@ -50,7 +50,6 @@ a{color:inherit} img{max-width:100%}
 
 /* ---------- nav ---------- */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;background:linear-gradient(var(--fond) 60%,transparent)}
-body.menu-ouvert nav{background:transparent}
 nav .marque{font-family:'Anton',sans-serif;font-size:calc((2.1rem) * var(--zc));line-height:1;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;transition:color .45s ease}
 .burger{background:none;border:none;cursor:pointer;padding:10px;display:flex;flex-direction:column;gap:6px;z-index:101;margin-right:-10px}
 .burger span{display:block;width:30px;height:2.5px;background:var(--encre);transition:transform .35s,opacity .25s,background .35s}
@@ -375,7 +374,6 @@ section{padding:110px 28px;max-width:1500px;margin:0 auto}
   body.page-venir nav{background:linear-gradient(var(--fond) 60%,transparent);
     background-size:50% 100%;background-position:right top;background-repeat:no-repeat}
   body.page-venir nav .marque{color:var(--creme)}
-  body.page-venir.menu-ouvert nav{background:transparent}
   body.page-venir.menu-ouvert nav .marque{color:var(--creme)}
 }
 /* mobile : l'image n'occupe que la colonne de droite et remonte derrière le bandeau au défilement.
@@ -391,8 +389,6 @@ section{padding:110px 28px;max-width:1500px;margin:0 auto}
     background:linear-gradient(var(--fond) 60%,transparent);transition:opacity .45s ease}
   body.page-venir nav::before{left:0;right:var(--vd,50%)}
   body.page-venir nav::after{left:var(--vg,50%);right:0;clip-path:inset(var(--ch,0px) 0 var(--cb,0px) 0)}
-  body.page-venir.menu-ouvert nav::before,
-  body.page-venir.menu-ouvert nav::after{opacity:0}
   body.page-venir.marque-sur-photo nav .marque{color:var(--creme)}
   body.page-venir.burger-sur-photo .burger span{background:var(--creme)}
 }
@@ -575,7 +571,6 @@ body.cal-ouvert nav{background:#fff !important;box-shadow:0 1px 0 var(--ligne-l)
 body.page-venir.cal-ouvert nav .marque{color:var(--encre) !important}
 body.page-venir.cal-ouvert .burger span{background:var(--encre) !important}
 /* menu ouvert par-dessus le calendrier : le bandeau reprend l'aspect du menu */
-body.cal-ouvert.menu-ouvert nav{background:transparent !important;box-shadow:none}
 body.page-venir.cal-ouvert.menu-ouvert nav .marque{color:var(--creme) !important}
 body.page-venir.cal-ouvert.menu-ouvert .burger span{background:var(--creme) !important}
 .cal{position:fixed;left:0;right:0;bottom:0;top:0;z-index:90;   /* part du haut de l'écran, sous le bandeau : aucun interstice */
@@ -785,6 +780,18 @@ body.menu-ouvert:not(.menu-pret) .menu-groupe:nth-child(5) .menu-fleche{transiti
   .menu-pied{margin-top:auto;justify-content:center;text-align:center;gap:6px 14px;padding-top:26px}
   .menu-pied .verset-pied{width:100%}
 }
+
+/* ---------- menu et bandeau ----------
+   Le panneau sombre du menu est placé DANS le bandeau : il passe au-dessus du fond du bandeau (voile blanc,
+   dégradés) mais sous « J33 » et les trois traits, qui gardent leur animation. À la fermeture, le fond du
+   bandeau, resté en place sous le panneau, réapparaît tel quel. J33 et les traits restent clairs tant que
+   le panneau les recouvre, puis reprennent leur couleur à l'instant où il passe au-dessus d'eux. */
+nav .marque,nav .burger{position:relative;z-index:96}
+body.menu-sortie nav{transform:none !important;opacity:1 !important}
+body.menu-sortie.menu-sortie nav .marque{color:var(--creme) !important}
+body.menu-sortie.menu-sortie .burger span{background:var(--creme) !important}
+body.menu-reprise nav .marque{transition:none !important}
+body.menu-reprise .burger span{transition-property:transform,opacity !important}
 </style>
 <script>
 /* Les navigateurs intégrés (Instagram, Facebook, Messenger) reposent sur la WebView
@@ -826,66 +833,65 @@ window.tailleDeclaree = function(el){
 <body class="page-venir">
 
 <nav>
+  <!-- panneau du menu : dans le bandeau, entre son fond et J33 / trois traits -->
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <div class="menu-corps">
+      <div class="menu-groupes">
+        <div class="menu-groupe">
+          <a class="gros" href="a-propos.html">À propos de J33</a><button class="menu-fleche" aria-label="Déplier" onclick="basculerSousMenu(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="menu-sous">
+            <a href="a-propos.html">Notre vision</a>
+            <a href="a-propos.html#vision">Notre mission</a>
+            <a href="a-propos.html#pourquoi">Pourquoi J33 ?</a>
+            <a href="a-propos.html#valeurs">Nos valeurs</a>
+            <a href="a-propos.html#croyances">Nos fondements</a>
+            <a href="a-propos.html#responsables">Nos responsables</a>
+          </div>
+        </div>
+        <div class="menu-groupe">
+          <a class="gros" href="venir.html">Venir nous voir</a><button class="menu-fleche" aria-label="Déplier" onclick="basculerSousMenu(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="menu-sous">
+            <a href="venir.html">Horaires &amp; lieux</a>
+            <a href="venir.html#agenda">Agenda</a>
+            <a href="venir.html#premiere">Première visite</a>
+            <a href="venir.html#faq">FAQ</a>
+            <a href="venir.html#venue">Votre venue</a>
+          </div>
+        </div>
+        <div class="menu-groupe">
+          <a class="gros" href="connexion.html">Connexion</a><button class="menu-fleche" aria-label="Déplier" onclick="basculerSousMenu(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="menu-sous">
+            <a href="connexion.html">Notre vie d'église</a>
+            <a href="connexion.html#faq">FAQ</a>
+            <a href="connexion.html#pas-de-plus">Venir nous découvrir</a>
+          </div>
+        </div>
+        <div class="menu-groupe menu-groupe--simple">
+          <a class="gros" href="soutenir.html">Nous soutenir</a>
+        </div>
+        <div class="menu-groupe menu-groupe--simple">
+          <a class="gros" href="contact.html">Contact</a>
+          <div class="menu-reseaux">
+            <!-- <a href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5.5" width="20" height="13" rx="4"/><polygon points="10,9.3 16,12 10,14.7" fill="currentColor" stroke="none"/></svg></a> -->
+            <a href="https://www.instagram.com/eglise_j33/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+            <!-- <a href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15.5 3h-2.2A4.3 4.3 0 0 0 9 7.3V10H6.5v3.5H9V21h3.6v-7.5h2.7l.5-3.5h-3.2V7.6c0-1 .3-1.7 1.7-1.7h1.9z"/></svg></a> -->
+          </div>
+        </div>
+      </div>
+  
+      <div class="menu-pied">
+        <span>Église protestante évangélique</span>
+        <span>Is-sur-Tille</span>
+        <span class="verset-pied"><b>« Fais appel à moi et je te répondrai »</b><span class="ref-verset">Jérémie 33:3</span></span>
+      </div>
+    </div>
+  </div>
+
   <a class="marque" href="/">J33</a>
   <button class="burger" id="btnBurger" aria-label="Menu" aria-expanded="false" aria-controls="menuOverlay" onclick="basculerMenu()">
     <span></span><span></span><span></span>
   </button>
 </nav>
-
-<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
-  <div class="menu-corps">
-    <div class="menu-groupes">
-      <div class="menu-groupe">
-        <a class="gros" href="a-propos.html">À propos de J33</a><button class="menu-fleche" aria-label="Déplier" onclick="basculerSousMenu(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="menu-sous">
-          <a href="a-propos.html">Notre vision</a>
-          <a href="a-propos.html#vision">Notre mission</a>
-          <a href="a-propos.html#pourquoi">Pourquoi J33 ?</a>
-          <a href="a-propos.html#valeurs">Nos valeurs</a>
-          <a href="a-propos.html#croyances">Nos fondements</a>
-          <a href="a-propos.html#responsables">Nos responsables</a>
-        </div>
-      </div>
-      <div class="menu-groupe">
-        <a class="gros" href="venir.html">Venir nous voir</a><button class="menu-fleche" aria-label="Déplier" onclick="basculerSousMenu(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="menu-sous">
-          <a href="venir.html">Horaires &amp; lieux</a>
-          <a href="venir.html#agenda">Agenda</a>
-          <a href="venir.html#premiere">Première visite</a>
-          <a href="venir.html#faq">FAQ</a>
-          <a href="venir.html#venue">Votre venue</a>
-        </div>
-      </div>
-      <div class="menu-groupe">
-        <a class="gros" href="connexion.html">Connexion</a><button class="menu-fleche" aria-label="Déplier" onclick="basculerSousMenu(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
-        <div class="menu-sous">
-          <a href="connexion.html">Notre vie d'église</a>
-          <a href="connexion.html#faq">FAQ</a>
-          <a href="connexion.html#pas-de-plus">Venir nous découvrir</a>
-        </div>
-      </div>
-      <div class="menu-groupe menu-groupe--simple">
-        <a class="gros" href="soutenir.html">Nous soutenir</a>
-      </div>
-      <div class="menu-groupe menu-groupe--simple">
-        <a class="gros" href="contact.html">Contact</a>
-        <div class="menu-reseaux">
-          <!-- <a href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5.5" width="20" height="13" rx="4"/><polygon points="10,9.3 16,12 10,14.7" fill="currentColor" stroke="none"/></svg></a> -->
-          <a href="https://www.instagram.com/eglise_j33/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-          <!-- <a href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15.5 3h-2.2A4.3 4.3 0 0 0 9 7.3V10H6.5v3.5H9V21h3.6v-7.5h2.7l.5-3.5h-3.2V7.6c0-1 .3-1.7 1.7-1.7h1.9z"/></svg></a> -->
-        </div>
-      </div>
-    </div>
-
-    <div class="menu-pied">
-      <span>Église protestante évangélique</span>
-      <span>Is-sur-Tille</span>
-      <span class="verset-pied"><b>« Fais appel à moi et je te répondrai »</b><span class="ref-verset">Jérémie 33:3</span></span>
-    </div>
-  </div>
-</div>
-
-
 <div class="split" id="splitVenir">
   <div class="split-media" id="vsMedia">
     <img class="actif" src="images/venir/Illustration_1.jpg" alt="Église J33 — célébration" onerror="this.style.display='none'">
@@ -1132,8 +1138,50 @@ let lenis = null;
 
 /* menu */
 let _minuterieMenuPret = null;
+/* fermeture du menu : suit le bas du panneau qui remonte (voir CSS « menu-sortie ») */
+let _suiviSortie = null;
+function suiviSortieMenu(ouvert){
+  const b = document.body, ov = document.getElementById('menuOverlay'), nv = document.querySelector('nav');
+  if(!ov || !nv) return;
+  cancelAnimationFrame(_suiviSortie);
+  const marque = nv.querySelector('.marque'), traits = [...nv.querySelectorAll('.burger span')];
+  /* limites verticales de J33 et des traits : le changement de couleur se fait quand le bord du panneau les franchit */
+  const bornes = () => { const r = [marque, nv.querySelector('.burger')].filter(Boolean).map(e => e.getBoundingClientRect());
+    return { haut: Math.min(...r.map(x => x.top)), bas: Math.max(...r.map(x => x.bottom)) }; };
+  const liberer = () => { if(marque) marque.style.removeProperty('color'); traits.forEach(t => t.style.removeProperty('background')); };
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ b.classList.remove('menu-sortie'); liberer(); return; }
+  if(ouvert){
+    /* ouverture : J33 et les traits gardent leur couleur tant que le panneau n'est pas arrivé sous eux */
+    b.classList.remove('menu-sortie');
+    b.classList.add('menu-reprise');
+    b.classList.remove('menu-ouvert');                       /* couleurs d'avant l'ouverture… */
+    const cM = marque ? getComputedStyle(marque).color : '', cT = traits.map(t => getComputedStyle(t).backgroundColor);
+    b.classList.add('menu-ouvert');
+    if(marque) marque.style.setProperty('color', cM, 'important');   /* …figées jusqu'à l'arrivée du panneau */
+    traits.forEach((t, i) => t.style.setProperty('background', cT[i], 'important'));
+    requestAnimationFrame(() => requestAnimationFrame(() => b.classList.remove('menu-reprise')));
+    const debutO = performance.now();
+    const attendre = () => {
+      if(ov.getBoundingClientRect().bottom < bornes().bas && performance.now() - debutO < 1000){ _suiviSortie = requestAnimationFrame(attendre); return; }
+      b.classList.add('menu-reprise'); liberer();
+      requestAnimationFrame(() => requestAnimationFrame(() => b.classList.remove('menu-reprise')));
+    };
+    _suiviSortie = requestAnimationFrame(attendre);
+    return;
+  }
+  liberer();
+  b.classList.add('menu-sortie');
+  const debut = performance.now();
+  const suivre = () => {
+    if(ov.getBoundingClientRect().bottom > bornes().haut && performance.now() - debut < 1000){ _suiviSortie = requestAnimationFrame(suivre); return; }
+    b.classList.add('menu-reprise'); b.classList.remove('menu-sortie');
+    requestAnimationFrame(() => requestAnimationFrame(() => b.classList.remove('menu-reprise')));
+  };
+  _suiviSortie = requestAnimationFrame(suivre);
+}
 function basculerMenu(){
   const ouvert = document.body.classList.toggle('menu-ouvert');
+  suiviSortieMenu(ouvert);
   document.getElementById('btnBurger').setAttribute('aria-expanded', ouvert);
   document.getElementById('menuOverlay').setAttribute('aria-hidden', !ouvert);
   if(lenis){ ouvert ? lenis.stop() : (document.body.classList.contains('cal-ouvert') ? lenis.stop() : lenis.start()); }
