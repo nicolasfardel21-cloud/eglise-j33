@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-03T12:28:11.448Z",
+  "maj": "2026-12-03T12:31:37.761Z",
   "types": [
     {
       "id": "celebration",
@@ -251,6 +251,20 @@
       "styleDate": null
     },
     {
+      "id": "emx7jalnld1d",
+      "date": "2027-01-05",
+      "type": "priere",
+      "titre": "",
+      "debut": "20:30",
+      "fin": "21:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": {
+        "devant": true
+      }
+    },
+    {
       "id": "emx7j66godvg",
       "date": "2027-01-09",
       "type": "louange",
@@ -277,6 +291,20 @@
       "styleDate": null
     },
     {
+      "id": "emx7jalnl0tc",
+      "date": "2027-01-19",
+      "type": "priere",
+      "titre": "",
+      "debut": "20:30",
+      "fin": "21:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": {
+        "devant": true
+      }
+    },
+    {
       "id": "emx7j4wcw279",
       "date": "2027-01-24",
       "type": "celebration",
@@ -301,6 +329,20 @@
       "styleDate": null
     },
     {
+      "id": "emx7jalnl1yo",
+      "date": "2027-02-02",
+      "type": "priere",
+      "titre": "",
+      "debut": "20:30",
+      "fin": "21:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": {
+        "devant": true
+      }
+    },
+    {
       "id": "emx7j4wcwaf3",
       "date": "2027-02-07",
       "type": "celebration",
@@ -318,6 +360,20 @@
       "type": "louange",
       "titre": "",
       "debut": "19:30",
+      "fin": "21:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": {
+        "devant": true
+      }
+    },
+    {
+      "id": "emx7jalnls7c",
+      "date": "2027-02-16",
+      "type": "priere",
+      "titre": "",
+      "debut": "20:30",
       "fin": "21:30",
       "lieu": "is-sur-tille",
       "note": "",
@@ -351,6 +407,20 @@
       "styleDate": null
     },
     {
+      "id": "emx7jalnlye2",
+      "date": "2027-03-02",
+      "type": "priere",
+      "titre": "",
+      "debut": "20:30",
+      "fin": "21:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": {
+        "devant": true
+      }
+    },
+    {
       "id": "emx7j4wcwl8i",
       "date": "2027-03-07",
       "type": "celebration",
@@ -368,6 +438,20 @@
       "type": "louange",
       "titre": "",
       "debut": "19:30",
+      "fin": "21:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": {
+        "devant": true
+      }
+    },
+    {
+      "id": "emx7jalnltjb",
+      "date": "2027-03-16",
+      "type": "priere",
+      "titre": "",
+      "debut": "20:30",
       "fin": "21:30",
       "lieu": "is-sur-tille",
       "note": "",
@@ -399,6 +483,20 @@
       "note": "",
       "image": null,
       "styleDate": null
+    },
+    {
+      "id": "emx7jalnl8mo",
+      "date": "2027-03-30",
+      "type": "priere",
+      "titre": "",
+      "debut": "20:30",
+      "fin": "21:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": {
+        "devant": true
+      }
     }
   ]
 }
