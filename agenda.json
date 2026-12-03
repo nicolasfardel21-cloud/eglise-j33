@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-03T18:36:48.127Z",
+  "maj": "2026-12-03T18:37:31.151Z",
   "types": [
     {
       "id": "celebration",
@@ -173,14 +173,14 @@
   },
   "bandeaux": {
     "1": {
-      "photo": "images/venir/Illustration_2.jpg",
+      "photo": "images/venir/Agenda_10.jpg",
       "g": {
-        "x": 53,
-        "y": 21
+        "x": 52,
+        "y": 44
       },
       "r": {
-        "x": 42,
-        "y": 30
+        "x": 39,
+        "y": 29
       }
     },
     "2": {
