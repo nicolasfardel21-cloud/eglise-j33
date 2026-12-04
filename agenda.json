@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-04T10:09:48.099Z",
+  "maj": "2026-12-04T10:10:00.168Z",
   "types": [
     {
       "id": "celebration",
@@ -110,10 +110,10 @@
     },
     {
       "id": "gemeaux",
-      "nom": "Chez Ismaris & Nicolas",
-      "adresse": "3 rue de la Houblonnière",
-      "cp": "21120",
-      "ville": "Gemeaux"
+      "nom": "Gemeaux",
+      "adresse": "",
+      "cp": "",
+      "ville": ""
     },
     {
       "id": "lmx857ukqxfp",
