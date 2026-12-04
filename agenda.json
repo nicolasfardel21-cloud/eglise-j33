@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-03T22:45:20.906Z",
+  "maj": "2026-12-04T08:16:50.337Z",
   "types": [
     {
       "id": "celebration",
@@ -117,46 +117,175 @@
       "adresse": ""
     }
   ],
+  "paletteVersion": 2,
   "couleurs": [
     {
       "id": "dore",
       "nom": "Doré",
-      "code": "#BD891E"
+      "code": "#BD891E",
+      "groupe": "Célébration"
     },
     {
       "id": "grenat",
       "nom": "Grenat",
-      "code": "#561C29"
+      "code": "#561C29",
+      "groupe": "Soirée louange"
     },
     {
       "id": "marine",
       "nom": "Bleu marine",
-      "code": "#14213F"
+      "code": "#14213F",
+      "groupe": "Soirée prière"
     },
     {
       "id": "olive",
       "nom": "Olive",
-      "code": "#38432A"
+      "code": "#38432A",
+      "groupe": "Lecture de la Bible"
     },
     {
       "id": "terre-cuite",
       "nom": "Terre cuite",
-      "code": "#82381F"
+      "code": "#82381F",
+      "groupe": "Groupe de maison"
     },
     {
       "id": "noir",
       "nom": "Noir",
-      "code": "#0C111C"
+      "code": "#0C111C",
+      "groupe": "Événement spécial"
     },
     {
       "id": "blanc",
       "nom": "Blanc",
-      "code": "#FFFFFF"
+      "code": "#FFFFFF",
+      "groupe": "Autres"
     },
     {
       "id": "cmx856vo3hbe",
-      "nom": "Personnalisée",
-      "code": "#2B2E33"
+      "nom": "Anthracite",
+      "code": "#2B2E33",
+      "groupe": "Événement spécial"
+    },
+    {
+      "id": "cmx8pmsgw40l",
+      "nom": "Vieil or",
+      "code": "#9C6F14",
+      "groupe": "Célébration"
+    },
+    {
+      "id": "cmx8pmsgw52j",
+      "nom": "Or bruni",
+      "code": "#A5781C",
+      "groupe": "Célébration"
+    },
+    {
+      "id": "cmx8pmsgw3qk",
+      "nom": "Prune",
+      "code": "#4A2340",
+      "groupe": "Soirée louange"
+    },
+    {
+      "id": "cmx8pmsgwsal",
+      "nom": "Bordeaux",
+      "code": "#6B1E2E",
+      "groupe": "Soirée louange"
+    },
+    {
+      "id": "cmx8pmsgwvqi",
+      "nom": "Bleu pétrole",
+      "code": "#1F4550",
+      "groupe": "Soirée prière"
+    },
+    {
+      "id": "cmx8pmsgwase",
+      "nom": "Indigo",
+      "code": "#2E2A55",
+      "groupe": "Soirée prière"
+    },
+    {
+      "id": "cmx8pmsgwg08",
+      "nom": "Vert sapin",
+      "code": "#1F3D2E",
+      "groupe": "Lecture de la Bible"
+    },
+    {
+      "id": "cmx8pmsgwtr5",
+      "nom": "Kaki",
+      "code": "#4E4A2C",
+      "groupe": "Lecture de la Bible"
+    },
+    {
+      "id": "cmx8pmsgw83q",
+      "nom": "Rouille",
+      "code": "#93461E",
+      "groupe": "Groupe de maison"
+    },
+    {
+      "id": "cmx8pmsgw9js",
+      "nom": "Brun chêne",
+      "code": "#5C3A28",
+      "groupe": "Groupe de maison"
+    },
+    {
+      "id": "cmx8pmsgw9us",
+      "nom": "Aubergine",
+      "code": "#3A2E4A",
+      "groupe": "Événement spécial"
+    },
+    {
+      "id": "cmx8pmsgwm4d",
+      "nom": "Rouge Noël",
+      "code": "#7A1F24",
+      "groupe": "Noël"
+    },
+    {
+      "id": "cmx8pmsgwvq6",
+      "nom": "Houx",
+      "code": "#2C4A2E",
+      "groupe": "Noël"
+    },
+    {
+      "id": "cmx8pmsgw3i0",
+      "nom": "Cannelle",
+      "code": "#7B4A2A",
+      "groupe": "Noël"
+    },
+    {
+      "id": "cmx8pmsgwov4",
+      "nom": "Ardoise",
+      "code": "#2F3E4E",
+      "groupe": "Études bibliques"
+    },
+    {
+      "id": "cmx8pmsgwd7c",
+      "nom": "Sarcelle",
+      "code": "#1D4A4A",
+      "groupe": "Études bibliques"
+    },
+    {
+      "id": "cmx8pmsgwlru",
+      "nom": "Sépia",
+      "code": "#5A4632",
+      "groupe": "Études bibliques"
+    },
+    {
+      "id": "cmx8pmsgwyn2",
+      "nom": "Émeraude",
+      "code": "#1F5240",
+      "groupe": "Formation disciples"
+    },
+    {
+      "id": "cmx8pmsgwen3",
+      "nom": "Bleu roi",
+      "code": "#233A73",
+      "groupe": "Formation disciples"
+    },
+    {
+      "id": "cmx8pmsgwaa0",
+      "nom": "Violet évêque",
+      "code": "#4B2A5E",
+      "groupe": "Formation disciples"
     }
   ],
   "detours": {
@@ -320,6 +449,18 @@
     }
   },
   "evenements": [
+    {
+      "id": "emx8pmsgw31e",
+      "date": "2026-12-04",
+      "type": "maison",
+      "titre": "",
+      "debut": "20:30",
+      "fin": "21:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
+    },
     {
       "id": "emx4u6ajl0",
       "date": "2026-12-05",
