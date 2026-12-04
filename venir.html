@@ -539,7 +539,8 @@ section{padding:110px 28px;max-width:1500px;margin:0 auto}
 .ag-adresse:hover{color:var(--or)}
 .ag-adresse span,.pl-adr span{display:block}
 .ag-note{margin-top:8px;font-size:.88rem;color:var(--gris);line-height:1.5}
-.ag-bas{display:flex;align-items:center;gap:22px;margin-top:26px}
+/* écart texte le plus bas des vignettes → « ( Tout voir ) » = écart titre « Agenda » → vignettes (≈ 25 px, mesuré) */
+.ag-bas{display:flex;align-items:center;gap:22px;margin-top:7px}
 .ag-progres{flex:1;height:2px;background:var(--ligne-l);position:relative;overflow:hidden}
 .ag-progres span{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--or);transition:left .25s ease,width .25s ease}
 .ag-fleches{display:flex;gap:6px;flex:none}
