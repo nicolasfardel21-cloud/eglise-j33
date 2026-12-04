@@ -537,6 +537,7 @@ section{padding:110px 28px;max-width:1500px;margin:0 auto}
 .ag-adresse{display:block;margin-top:3px;font-size:.82rem;font-weight:300;text-transform:none;letter-spacing:0;color:var(--gris);
   text-decoration:underline;text-decoration-color:rgba(var(--or-rgb),.6);text-underline-offset:3px;transition:color .25s}
 .ag-adresse:hover{color:var(--or)}
+.ag-adresse span,.pl-adr span{display:block}
 .ag-note{margin-top:8px;font-size:.88rem;color:var(--gris);line-height:1.5}
 .ag-bas{display:flex;align-items:center;gap:22px;margin-top:26px}
 .ag-progres{flex:1;height:2px;background:var(--ligne-l);position:relative;overflow:hidden}
@@ -722,6 +723,7 @@ body.page-venir.cal-ouvert.menu-ouvert .burger span{background:var(--creme) !imp
 .pl-h{display:block;font-size:.66rem;font-weight:500;letter-spacing:.12em;margin-top:4px}
 .pl-h em{font-style:normal;color:var(--or);padding:0 3px}
 .pl-l{display:block;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-top:3px}
+.pl-adr{display:block;margin-top:3px;font-size:.74rem;letter-spacing:0;text-transform:none;line-height:1.4}
 .pl-l a{color:inherit;text-decoration:underline;text-decoration-color:rgba(var(--or-rgb,189,137,30),.6);text-underline-offset:3px}
 .pl-note{display:block;font-size:.74rem;line-height:1.4;color:var(--gris);margin-top:4px}
 .pl-grille{padding-top:16px}
@@ -1689,8 +1691,8 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     const repli = ev.image && t.image && t.image !== ev.image ? avecVersion(t.image) : '';
     const st = styleDate(ev, t);
     const libelle = JOURS_LONGS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS_LONGS[d.getMonth()] + ' — ' + titre;
-    const adresse = l && l.adresse ? '<a class="ag-adresse" href="https://www.google.com/maps/search/?api=1&amp;query=' +
-      encodeURIComponent(l.adresse) + '" target="_blank" rel="noopener">' + esc(l.adresse) + '</a>' : '';
+    const la = lignesAdr(l);
+    const adresse = la.length ? '<a class="ag-adresse" href="' + lienCarte(la) + '" target="_blank" rel="noopener">' + la.map(x => '<span>' + esc(x) + '</span>').join('') + '</a>' : '';
     return '<article class="ag-carte" role="listitem" data-id="' + esc(ev.id) + '" aria-label="' + esc(libelle) + '">' +
       '<div class="ag-visuel' + (st.fond === 'difference' ? ' voile' : '') + '">' +
         (img ? '<img src="' + esc(img) + '" data-replis="' + esc(repli) + '" style="object-position:' + cadre(photo) + '" alt="" loading="lazy" decoding="async">' : '') +
@@ -1751,6 +1753,14 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   const MOIS_ABR = ['Janv.','Févr.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
   let tous = [], typesC = {}, lieuxC = {}, moisVu = null, moisMin = null, moisMax = null, jourSel = null, retourFocus = null;
   const cleMois = (a, m) => a * 12 + m;
+  /* adresse d'un lieu sur deux lignes : rue, puis code postal et ville (accepte l'ancienne adresse sur une ligne) */
+  function lignesAdr(l){
+    if(!l) return [];
+    let a = String(l.adresse || '').trim(), cp = String(l.cp || '').trim(), v = String(l.ville || '').trim();
+    if(!cp && !v){ const m = a.match(/^(.*?)[,\s]+(\d{5})\s+(.+)$/); if(m){ a = m[1].trim(); cp = m[2]; v = m[3].trim(); } }
+    return [a, [cp, v].filter(Boolean).join(' ')].filter(Boolean);
+  }
+  const lienCarte = la => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(la.join(', '));
   const parJour = {};
   function indexer(){
     Object.keys(parJour).forEach(k => delete parJour[k]);
@@ -1827,7 +1837,8 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
         const l = lieuxC[ev.lieu] || null;
         const h1 = heure(ev.debut), h2 = heure(ev.fin);
         const repli = ev.image && t.image && t.image !== ev.image ? avecVersion(t.image) : '';
-        const lieu = l ? (l.adresse ? '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(l.adresse) + '" target="_blank" rel="noopener">' + esc(l.nom) + '</a>' : esc(l.nom)) : '';
+        const la = lignesAdr(l);
+        const lieu = l ? esc(l.nom) + (la.length ? '<a class="pl-adr" href="' + lienCarte(la) + '" target="_blank" rel="noopener">' + la.map(x => '<span>' + esc(x) + '</span>').join('') + '</a>' : '') : '';
         return '<div class="pl-ev"><div class="pl-mini" style="--c:' + st.couleur + '">' +
           (photo ? '<img src="' + esc(avecVersion(photo)) + '" data-replis="' + esc(repli) + '" style="object-position:' + cadre(photo) + '" alt="" loading="lazy" decoding="async">' : '') +
           '</div><div class="pl-tx"><b>' + esc(titre) + '</b>' +
