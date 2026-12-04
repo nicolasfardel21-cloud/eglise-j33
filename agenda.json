@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-04T08:17:15.116Z",
+  "maj": "2026-12-04T08:33:25.712Z",
   "types": [
     {
       "id": "celebration",
@@ -462,6 +462,18 @@
       "styleDate": {
         "couleur": "#561C29"
       }
+    },
+    {
+      "id": "emx8q84i7gi2",
+      "date": "2026-12-04",
+      "type": "bible",
+      "titre": "",
+      "debut": "17:30",
+      "fin": "18:30",
+      "lieu": "is-sur-tille",
+      "note": "",
+      "image": null,
+      "styleDate": null
     },
     {
       "id": "emx8pmsgw31e",
