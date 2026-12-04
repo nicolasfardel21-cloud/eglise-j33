@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-04T08:34:30.146Z",
+  "maj": "2026-12-04T08:34:38.838Z",
   "types": [
     {
       "id": "celebration",
@@ -462,18 +462,6 @@
       "styleDate": {
         "couleur": "#561C29"
       }
-    },
-    {
-      "id": "emx8pmsgw31e",
-      "date": "2026-12-04",
-      "type": "maison",
-      "titre": "",
-      "debut": "20:30",
-      "fin": "21:30",
-      "lieu": "is-sur-tille",
-      "note": "",
-      "image": null,
-      "styleDate": null
     },
     {
       "id": "emx4u6ajl0",
