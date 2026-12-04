@@ -450,20 +450,6 @@
   },
   "evenements": [
     {
-      "id": "emx8pnbl8ycx",
-      "date": "2026-12-02",
-      "type": "maison",
-      "titre": "",
-      "debut": "20:30",
-      "fin": "21:30",
-      "lieu": "is-sur-tille",
-      "note": "",
-      "image": null,
-      "styleDate": {
-        "couleur": "#561C29"
-      }
-    },
-    {
       "id": "emx4u6ajl0",
       "date": "2026-12-05",
       "type": "louange",
