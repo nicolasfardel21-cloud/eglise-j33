@@ -706,7 +706,9 @@ body.page-venir.cal-ouvert.menu-ouvert .burger span{background:var(--creme) !imp
 .pl-liste{padding:0 0 6px}
 .pl-jour{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid var(--ligne)}
 .pl-jour:last-child{border-bottom:0}
-.pl-d{position:sticky;top:calc(var(--cal-haut,62px) + 90px);align-self:start}
+.pl-d{align-self:start}
+/* numéro qui reste affiché au défilement : seulement pour les jours à plusieurs rendez-vous */
+.pl-jour.multi .pl-d{position:sticky;top:calc(var(--cal-haut,62px) + 90px)}
 .pl-d b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:calc((2rem) * var(--zc));line-height:.9}
 .pl-d span{display:block;font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin-top:5px}
 .pl-jour.auj .pl-d b,.pl-jour.auj .pl-d span{color:var(--or)}
@@ -1818,7 +1820,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   const FLECHE_D = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg>';
   function ligneJour(iso, evs){
     const d = new Date(iso + 'T12:00:00');
-    return '<div class="pl-jour' + (iso < aujourdhui ? ' passe' : '') + (iso === aujourdhui ? ' auj' : '') + '">' +
+    return '<div class="pl-jour' + (evs.length > 1 ? ' multi' : '') + (iso < aujourdhui ? ' passe' : '') + (iso === aujourdhui ? ' auj' : '') + '">' +
       '<div class="pl-d"><b>' + d.getDate() + '</b><span>' + JOURS[d.getDay()] + '</span></div><div class="pl-evs">' +
       evs.map(ev => {
         const { t, photo, st, titre } = infosEv(ev);
