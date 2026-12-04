@@ -715,7 +715,9 @@ body.page-venir.cal-ouvert.menu-ouvert .burger span{background:var(--creme) !imp
 .pl-jour.auj .pl-d b,.pl-jour.auj .pl-d span{color:var(--or)}
 .pl-jour.passe{opacity:.45}
 .pl-evs{display:flex;flex-direction:column;gap:10px;min-width:0}
-.pl-ev{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center}
+.pl-ev{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start}
+/* vignette alignée sur le haut des lettres du titre (le titre garde .2em au-dessus pour les accents) */
+.pl-mini{margin-top:calc(.2em * 1.05 * var(--zc) + 2px)}
 .pl-mini{position:relative;height:58px;border-radius:3px;overflow:hidden;border-left:5px solid var(--c,#0C111C);background:#EDEAE2}
 .pl-mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pl-tx{min-width:0}
