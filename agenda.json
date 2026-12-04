@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-04T08:47:56.157Z",
+  "maj": "2026-12-04T09:00:55.488Z",
   "types": [
     {
       "id": "celebration",
@@ -104,17 +104,30 @@
     {
       "id": "is-sur-tille",
       "nom": "Chez Eric & Elizabeth",
-      "adresse": "44 avenue Carnot 21120 Is-sur-Tille"
+      "adresse": "44 avenue Carnot",
+      "cp": "21120",
+      "ville": "Is-sur-Tille"
     },
     {
       "id": "gemeaux",
       "nom": "Chez Ismaris & Nicolas",
-      "adresse": "3 rue de la Houblonnière 21120 Gemeaux"
+      "adresse": "3 rue de la Houblonnière",
+      "cp": "21120",
+      "ville": "Gemeaux"
     },
     {
       "id": "lmx857ukqxfp",
       "nom": "Visio",
-      "adresse": ""
+      "adresse": "",
+      "cp": "",
+      "ville": ""
+    },
+    {
+      "id": "lmx8r7hhbu4y",
+      "nom": "Eglise J33",
+      "adresse": "",
+      "cp": "",
+      "ville": ""
     }
   ],
   "paletteVersion": 2,
