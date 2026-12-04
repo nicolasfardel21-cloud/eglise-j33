@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-04T08:41:17.008Z",
+  "maj": "2026-12-04T08:41:22.632Z",
   "types": [
     {
       "id": "celebration",
@@ -774,18 +774,6 @@
       "styleDate": {
         "devant": true
       }
-    },
-    {
-      "id": "emx7wuyng156",
-      "date": "2027-08-01",
-      "type": "celebration",
-      "titre": "",
-      "debut": "10:00",
-      "fin": "12:00",
-      "lieu": "is-sur-tille",
-      "note": "",
-      "image": null,
-      "styleDate": null
     },
     {
       "id": "emx7wuyngw5u",
