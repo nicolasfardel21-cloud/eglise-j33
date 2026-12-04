@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-04T09:44:28.802Z",
+  "maj": "2026-12-04T10:09:48.099Z",
   "types": [
     {
       "id": "celebration",
@@ -103,10 +103,10 @@
   "lieux": [
     {
       "id": "is-sur-tille",
-      "nom": "Chez Eric & Elizabeth",
-      "adresse": "44 avenue Carnot",
-      "cp": "21120",
-      "ville": "Is-sur-Tille"
+      "nom": "Is-sur-Tille",
+      "adresse": "",
+      "cp": "",
+      "ville": ""
     },
     {
       "id": "gemeaux",
