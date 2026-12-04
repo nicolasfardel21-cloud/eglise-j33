@@ -1838,15 +1838,15 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     const cle = isoLocal(new Date(a, m, 1, 12)).slice(0, 7);
     const b = bandeauDe(m);
     let mh = '<div class="pl-haut" id="plHaut"><div class="pl-band" id="plBand">' +
-      (b ? '<img id="plImg" src="' + esc(avecVersion(b.photo)) + '" style="object-position:' + b.g.x + '% ' + b.g.y + '%" alt="" decoding="async">' : '') +
+      (b ? '<img id="plImg" fetchpriority="high" src="' + esc(avecVersion(b.photo)) + '" style="object-position:' + b.g.x + '% ' + b.g.y + '%" alt="" decoding="async">' : '') +
       '<i class="pl-v1"></i><i class="pl-v2"></i><span class="eyebrow pl-ey">Planning</span>' +
       '<h2 class="pl-titre">' + esc(MOIS_LONGS[m]) + ' <span>' + a + '</span></h2></div>' +
       '<button type="button" class="pl-croix" id="plCroix" aria-label="Fermer le planning">✕</button></div><div class="pl-espace"></div>' +
       '<div class="pl-corps' + (sensGlisse ? ' pl-glisse-' + sensGlisse : '') + '">';
     if(modePl === 'liste'){
-      const duMois = Object.keys(parJour).filter(k => k.slice(0, 7) === cle).sort();
+      const duMois = Object.keys(parJour).filter(k => k.slice(0, 7) === cle && k >= aujourdhui).sort();
       mh += duMois.length ? '<div class="pl-liste">' + duMois.map(k => ligneJour(k, parJour[k])).join('') + '</div>'
-        : '<p class="cal-rien" style="padding-top:18px">Aucun rendez-vous ce mois-ci pour l\'instant.</p>';
+        : '<p class="cal-rien" style="padding-top:18px">Plus de rendez-vous ce mois-ci.</p>';
     } else {
       mh += '<div class="pl-grille">';
       if(!jourSel || jourSel.slice(0, 7) !== isoLocal(new Date(a, m, 1, 12)).slice(0, 7)){
@@ -1895,6 +1895,16 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   }
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if(!cal.hidden) ajusterTitre(); });
   /* la grande image se réduit au rythme du défilement (230 → 70 px) : le contenu reste collé sous elle */
+  /* images des bandeaux chargées à l'avance (mois affiché + les suivants) : pas de fond bleu en attendant */
+  const prets = {};
+  function precharger(k, n){
+    for(let i = 0; i < (n || 1); i++){
+      const kk = k + i; if(moisMax !== null && kk > moisMax) break;
+      const b = bandeauDe(((kk % 12) + 12) % 12); if(!b || prets[b.photo]) continue;
+      const im = new Image(); im.decoding = 'async'; im.src = avecVersion(b.photo);
+      prets[b.photo] = im.decode ? im.decode().catch(() => {}) : true;
+    }
+  }
   const GRAND = 230, PETIT = 70;
   function majBandeau(){
     const haut = document.getElementById('plHaut'); if(!haut || cal.hidden) return;
@@ -1908,7 +1918,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
   function allerMois(k, sens){
     if(k < moisMin || k > moisMax || k === moisVu) return;
     sensGlisse = sens || (k > moisVu ? 'g' : 'd');
-    moisVu = k; jourSel = jourPc = null; rendreCal(); ajusterRangs(); cal.scrollTop = 0; majBandeau();
+    moisVu = k; jourSel = jourPc = null; precharger(k + 1, 2); rendreCal(); ajusterRangs(); cal.scrollTop = 0; majBandeau();
   }
   /* swipe horizontal = mois précédent / suivant */
   let toucheX = null, toucheY = 0, toucheT = 0;
@@ -1991,6 +2001,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
     const dernier = tous.length ? new Date(tous[tous.length - 1].date + 'T12:00:00') : now;
     moisMax = Math.max(moisVu, cleMois(dernier.getFullYear(), dernier.getMonth()));
     jourSel = jourPc = null; moisDepart = moisVu; sensGlisse = '';
+    precharger(moisVu, 3);
     hauteurNav();
     rendreCal();
     cal.hidden = false; cal.scrollTop = 0;
@@ -2060,6 +2071,11 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.her
       typesC = types; lieuxC = lieux; indexer();
       cadrages = d.cadrages && typeof d.cadrages === 'object' ? d.cadrages : {};
       bandeaux = d.bandeaux && typeof d.bandeaux === 'object' ? d.bandeaux : {};
+      /* sur téléphone, l'image du mois en cours est chargée dès que la page est tranquille */
+      if(window.matchMedia('(max-width:899px)').matches){
+        const n = new Date(), go = () => precharger(n.getFullYear() * 12 + n.getMonth(), 2);
+        'requestIdleCallback' in window ? requestIdleCallback(go, { timeout:4000 }) : setTimeout(go, 2500);
+      }
       const evs = tous.filter(ev => ev.date >= aujourdhui).slice(0, LIMITE);
       if(!evs.length){ vide(); return; }
       btnMois.hidden = false;
