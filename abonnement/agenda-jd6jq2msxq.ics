@@ -1,0 +1,269 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Eglise J33//Agenda//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Église J33
+X-WR-CALDESC:Les rendez-vous de l'église J33
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:emx52uavifku@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20261208T203000
+DTEND;TZID=Europe/Paris:20261208T213000
+SUMMARY:Soirée prière
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx52vb22394@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20261213T100000
+DTEND;TZID=Europe/Paris:20261213T120000
+SUMMARY:Célébration
+LOCATION:Gemeaux
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx857ukqf0k@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20261217T203000
+DTEND;TZID=Europe/Paris:20261217T213000
+SUMMARY:Lecture de la Bible
+LOCATION:Visio
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx68ud7gmdv@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20261220T103000
+DTEND;TZID=Europe/Paris:20261220T140000
+SUMMARY:Célébration de Noël
+LOCATION:Eglise J33
+DESCRIPTION:Sur inscription\nInfos : https://eglise-j33.org/venir.html#agen
+ da
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx52vxnk2eu@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20261222T203000
+DTEND;TZID=Europe/Paris:20261222T213000
+SUMMARY:Soirée prière
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7jalnld1d@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270105T203000
+DTEND;TZID=Europe/Paris:20270105T213000
+SUMMARY:Soirée prière
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7j66godvg@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270109T193000
+DTEND;TZID=Europe/Paris:20270109T213000
+SUMMARY:Soirée louange
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7j4wcwnme@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270117T100000
+DTEND;TZID=Europe/Paris:20270117T120000
+SUMMARY:Célébration
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7jalnl0tc@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270119T203000
+DTEND;TZID=Europe/Paris:20270119T213000
+SUMMARY:Soirée prière
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7j4wcw279@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270124T100000
+DTEND;TZID=Europe/Paris:20270124T120000
+SUMMARY:Célébration
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7j4wcwu2h@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270131T100000
+DTEND;TZID=Europe/Paris:20270131T120000
+SUMMARY:Célébration
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7jalnl1yo@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270202T203000
+DTEND;TZID=Europe/Paris:20270202T213000
+SUMMARY:Soirée prière
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7j4wcwaf3@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270207T100000
+DTEND;TZID=Europe/Paris:20270207T120000
+SUMMARY:Célébration
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7j66gou83@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270213T193000
+DTEND;TZID=Europe/Paris:20270213T213000
+SUMMARY:Soirée louange
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7jalnls7c@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270216T203000
+DTEND;TZID=Europe/Paris:20270216T213000
+SUMMARY:Soirée prière
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7j4wcw7he@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270221T100000
+DTEND;TZID=Europe/Paris:20270221T120000
+SUMMARY:Célébration
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7j4wcwsxp@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270228T100000
+DTEND;TZID=Europe/Paris:20270228T120000
+SUMMARY:Célébration
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7jalnlye2@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270302T203000
+DTEND;TZID=Europe/Paris:20270302T213000
+SUMMARY:Soirée prière
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7j4wcwl8i@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270307T100000
+DTEND;TZID=Europe/Paris:20270307T120000
+SUMMARY:Célébration
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7j66goj8c@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270313T193000
+DTEND;TZID=Europe/Paris:20270313T213000
+SUMMARY:Soirée louange
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7jalnltjb@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270316T203000
+DTEND;TZID=Europe/Paris:20270316T213000
+SUMMARY:Soirée prière
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7j4wcw7lc@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270321T100000
+DTEND;TZID=Europe/Paris:20270321T120000
+SUMMARY:Célébration
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7j4wcwwzh@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270328T100000
+DTEND;TZID=Europe/Paris:20270328T120000
+SUMMARY:Célébration
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+BEGIN:VEVENT
+UID:emx7jalnl8mo@eglise-j33.org
+DTSTAMP:20261207T161044Z
+DTSTART;TZID=Europe/Paris:20270330T203000
+DTEND;TZID=Europe/Paris:20270330T213000
+SUMMARY:Soirée prière
+LOCATION:Eglise J33
+DESCRIPTION:Infos : https://eglise-j33.org/venir.html#agenda
+URL:https://eglise-j33.org/venir.html#agenda
+END:VEVENT
+END:VCALENDAR
