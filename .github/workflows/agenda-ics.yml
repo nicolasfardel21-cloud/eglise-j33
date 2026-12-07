@@ -1,0 +1,47 @@
+# Abonnement agenda (lien privé abonnement/agenda-xxxxxxxxxx.ics) : chaque nuit, retire les dates passées.
+# Le fichier est réécrit en entier par agenda-admin.html à chaque enregistrement ; cette tâche ne fait que le nettoyer
+# entre deux enregistrements, pour que les réunions passées disparaissent des agendas abonnés.
+name: Agenda – retirer les dates passées
+
+on:
+  schedule:
+    - cron: '17 2 * * *'     # vers 3 h 17 (hiver) / 4 h 17 (été), heure de Paris
+  workflow_dispatch:          # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: write
+
+jobs:
+  nettoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Retirer les rendez-vous passés
+        shell: python
+        run: |
+          import datetime, glob, re, zoneinfo
+          auj = datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Paris')).strftime('%Y%m%d')
+          for f in glob.glob('abonnement/agenda-*.ics'):
+              t = open(f, encoding='utf-8', newline='').read()
+              def garder(m):
+                  bloc = m.group(0)
+                  plat = re.sub(r'\r\n[ \t]', '', bloc)
+                  d = re.search(r'^DTEND[^:\r\n]*:(\d{8})', plat, re.M) or re.search(r'^DTSTART[^:\r\n]*:(\d{8})', plat, re.M)
+                  return bloc if not d or d.group(1) >= auj else ''
+              n = re.sub(r'BEGIN:VEVENT\r\n.*?END:VEVENT\r\n', garder, t, flags=re.S)
+              if n != t:
+                  open(f, 'w', encoding='utf-8', newline='').write(n)
+                  print(f, ': dates passées retirées')
+
+      - name: Enregistrer si quelque chose a changé
+        run: |
+          if [ -n "$(git status --porcelain -- abonnement)" ]; then
+            git config user.name "agenda-j33"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add abonnement
+            git commit -m "Agenda : dates passées retirées de l'abonnement"
+            git push
+          else
+            echo "Rien à retirer."
+          fi
