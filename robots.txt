@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /diag.html
 Disallow: /agenda-admin.html
+Disallow: /*.ics$
 
 Sitemap: https://eglise-j33.org/sitemap.xml
